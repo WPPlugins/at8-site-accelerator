@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the AT8 Site Accelerator package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AT8 Site Accelerator 3.0.7.0\n"
+"Project-Id-Version: AT8 Site Accelerator 3.0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/361611074/at8-site-accelerator/issues\n"
 "POT-Creation-Date: 2026-10-11 23:45+0800\n"
 "PO-Revision-Date: 2026-10-11 23:45+0800\n"
@@ -73,10 +73,10 @@ msgid "AT8 Accelerator"
 msgstr "AT8 加速"
 
 msgid "AT8 Site Accelerator"
-msgstr ""
+msgstr "AT8 Site Accelerator"
 
 msgid "AT8 Site Accelerator Pro"
-msgstr ""
+msgstr "AT8 Site Accelerator Pro"
 
 msgid "AT8 Site Accelerator requires PHP %1$s or higher; you are running %2$s. The plugin was not loaded."
 msgstr "AT8 Site Accelerator 需要 PHP %1$s 或更高版本，当前为 %2$s。插件未加载。"
@@ -127,7 +127,7 @@ msgid "Another caching or optimization system was detected: %s. Running several 
 msgstr "检测到其它缓存/优化系统：%s。建议避免同时启用多个整页缓存，否则可能出现「页面内容不更新」或「样式错乱」。本插件不会自动停用任何插件。"
 
 msgid "Apache / LiteSpeed"
-msgstr ""
+msgstr "Apache / LiteSpeed"
 
 msgid "Auto drafts"
 msgstr "自动草稿"
@@ -394,7 +394,7 @@ msgid "Good for CDNs and browser caching, but combined with long-lived static as
 msgstr "利于 CDN 与浏览器缓存，但与静态资源长缓存同时开启时会导致更新不生效，后台会给出警告。"
 
 msgid "HTTPS"
-msgstr ""
+msgstr "HTTPS"
 
 msgid "HTTPS is a prerequisite for browser caching, HTTP/2, Service Worker and similar features."
 msgstr "HTTPS 是浏览器缓存、HTTP/2、Service Worker 等能力的前提。"
@@ -547,7 +547,7 @@ msgid "OK"
 msgstr "正常"
 
 msgid "OPcache"
-msgstr ""
+msgstr "OPcache"
 
 msgid "OPcache brings the cost of the drop-in reading its config file down to almost zero."
 msgstr "OPcache 能让 drop-in 读取配置文件的开销降到接近零。"
@@ -607,7 +607,7 @@ msgid "Overview"
 msgstr "概览"
 
 msgid "PHP"
-msgstr ""
+msgstr "PHP"
 
 msgid "Page cache"
 msgstr "页面缓存"
@@ -661,7 +661,7 @@ msgid "Reachable"
 msgstr "可达"
 
 msgid "Redis"
-msgstr ""
+msgstr "Redis"
 
 msgid "Reduce frequency (60 seconds)"
 msgstr "降低频率（60 秒）"
@@ -940,7 +940,7 @@ msgid "Without it, cache hits still boot WordPress first and you lose roughly ha
 msgstr "未安装时缓存命中仍会先启动 WordPress，命中路径的收益会打对折。"
 
 msgid "WordPress"
-msgstr ""
+msgstr "WordPress"
 
 msgid "Working…"
 msgstr "处理中…"
@@ -952,10 +952,10 @@ msgid "Yes"
 msgstr "是"
 
 msgid "advanced-cache drop-in"
-msgstr ""
+msgstr "advanced-cache drop-in"
 
 msgid "advanced-cache.php"
-msgstr ""
+msgstr "advanced-cache.php"
 
 msgid "advanced-cache.php from an unknown source"
 msgstr "未知来源的 advanced-cache.php"
@@ -964,13 +964,13 @@ msgid "dns-prefetch — resolve DNS early"
 msgstr "dns-prefetch —— DNS 预解析"
 
 msgid "nginx"
-msgstr ""
+msgstr "nginx"
 
 msgid "nginx users: copy the matching static asset cache rules snippet from this screen."
 msgstr "nginx 用户请在后台复制对应的静态资源缓存规则片段。"
 
 msgid "object-cache.php"
-msgstr ""
+msgstr "object-cache.php"
 
 msgid "preconnect — open the connection early"
 msgstr "preconnect —— 预建连接"

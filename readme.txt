@@ -4,7 +4,7 @@ Tags: cache, page cache, redis, lazy load, webp
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.7.0
+Stable tag: 3.0.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,9 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 
 == Changelog ==
 
+= 3.0.7.1 =
+* Fix: on zh_CN / zh_TW sites the plugin name column in the plugins list could show up blank - bundled translations carried entries whose translation was an empty string, and WordPress returns an empty string (not the original) for those. The 12 affected brand / technical terms now carry identity translations and the compiler no longer writes empty entries.
+
 = 3.0.7.0 =
 * New: **the plugin is now written in English and ships Simplified and Traditional Chinese translations.** The interface follows your site language: set WordPress to English (or any language without a bundled translation) and you get English, set it to zh_CN / zh_TW (or zh_HK, which falls back to Traditional) and you get Chinese. Log messages written by the plugin stay in English on purpose, so they can be pasted into a support request as-is.
 * Dev: bundled `languages/at8-site-accelerator.pot` plus `zh_CN` and `zh_TW` .po/.mo files; `load_plugin_textdomain()` is now actually called (it was missing before, so no translation could ever load).
@@ -195,6 +198,9 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 The full technical change list (including the reason behind every fix) is in `CHANGELOG.md` at the root of the repository.
 
 == Upgrade Notice ==
+
+= 3.0.7.1 =
+Fixes a blank plugin name on Chinese-language sites. Upgrade to restore the plugin title in the plugins list.
 
 = 3.0.7.0 =
 Now English by default, with bundled Simplified and Traditional Chinese translations that follow your site language. No settings change; existing options are kept.
