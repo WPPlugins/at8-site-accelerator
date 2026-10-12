@@ -87,7 +87,7 @@ final class Ajax {
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error(
-				array( 'message' => __( '权限不足。', 'at8-site-accelerator' ) ),
+				array( 'message' => __( 'Insufficient permissions.', 'at8-site-accelerator' ) ),
 				403
 			);
 		}
@@ -124,7 +124,7 @@ final class Ajax {
 		$purger = $this->dep( 'purger' );
 
 		if ( ! $purger ) {
-			wp_send_json_error( array( 'message' => __( '缓存模块不可用。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The cache module is unavailable.', 'at8-site-accelerator' ) ) );
 		}
 
 		$count = $purger->purge_all();
@@ -133,7 +133,7 @@ final class Ajax {
 			array(
 				'message' => sprintf(
 					/* translators: %s: number of purged entries */
-					__( '缓存已清空（处理 %s 个缓存页）。', 'at8-site-accelerator' ),
+					__( 'Cache cleared (%s cached pages processed).', 'at8-site-accelerator' ),
 					number_format_i18n( $count )
 				),
 				'count'   => $count,
@@ -153,7 +153,7 @@ final class Ajax {
 		$url = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
 
 		if ( '' === $url ) {
-			wp_send_json_error( array( 'message' => __( '请提供要清理的 URL。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Please provide the URL to clear.', 'at8-site-accelerator' ) ) );
 		}
 
 		/** @var Purger|null $purger */
@@ -163,8 +163,8 @@ final class Ajax {
 		wp_send_json_success(
 			array(
 				'message' => $count > 0
-					? __( '该 URL 的缓存已清理。', 'at8-site-accelerator' )
-					: __( '该 URL 没有缓存记录（或不属于本站）。', 'at8-site-accelerator' ),
+					? __( 'The cache for that URL was cleared.', 'at8-site-accelerator' )
+					: __( 'That URL has no cache entry (or does not belong to this site).', 'at8-site-accelerator' ),
 				'count'   => $count,
 			)
 		);
@@ -182,7 +182,7 @@ final class Ajax {
 		$cleanup = $this->dep( 'db_cleanup' );
 
 		if ( ! $cleanup ) {
-			wp_send_json_error( array( 'message' => __( '数据库模块不可用。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The database module is unavailable.', 'at8-site-accelerator' ) ) );
 		}
 
 		wp_send_json_success( array( 'items' => $cleanup->preview() ) );
@@ -200,7 +200,7 @@ final class Ajax {
 		$cleanup = $this->dep( 'db_cleanup' );
 
 		if ( ! $cleanup ) {
-			wp_send_json_error( array( 'message' => __( '数据库模块不可用。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The database module is unavailable.', 'at8-site-accelerator' ) ) );
 		}
 
 		@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged
@@ -223,13 +223,13 @@ final class Ajax {
 
 		if ( empty( $lines ) ) {
 			wp_send_json_error(
-				array( 'message' => __( '没有任何清理项被勾选，请先在上方选择要清理的内容。', 'at8-site-accelerator' ) )
+				array( 'message' => __( 'No cleanup item is selected. Choose what to clean up above first.', 'at8-site-accelerator' ) )
 			);
 		}
 
 		wp_send_json_success(
 			array(
-				'message' => __( '清理完成。', 'at8-site-accelerator' ),
+				'message' => __( 'Cleanup complete.', 'at8-site-accelerator' ),
 				'detail'  => $lines,
 				'result'  => $result,
 			)
@@ -308,7 +308,7 @@ final class Ajax {
 		$dropin = $this->dep( 'advanced_cache' );
 
 		if ( ! $dropin ) {
-			wp_send_json_error( array( 'message' => __( 'drop-in 写入失败，请检查 wp-content 目录权限。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Failed to write the drop-in. Please check the permissions of the wp-content directory.', 'at8-site-accelerator' ) ) );
 		}
 
 		// 槽位被别的缓存系统占用：明确告知原因，而不是笼统报"写入失败"。
@@ -318,7 +318,7 @@ final class Ajax {
 		}
 
 		if ( ! $dropin->install() ) {
-			wp_send_json_error( array( 'message' => __( 'drop-in 写入失败，请检查 wp-content 目录权限。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Failed to write the drop-in. Please check the permissions of the wp-content directory.', 'at8-site-accelerator' ) ) );
 		}
 
 		/** @var Config $config_builder */
@@ -327,7 +327,7 @@ final class Ajax {
 
 		wp_send_json_success(
 			array(
-				'message' => __( 'drop-in 已安装。还需确保 wp-config.php 中 WP_CACHE 为 true。', 'at8-site-accelerator' ),
+				'message' => __( 'Drop-in installed. Make sure WP_CACHE is true in wp-config.php as well.', 'at8-site-accelerator' ),
 			)
 		);
 	}
@@ -344,10 +344,10 @@ final class Ajax {
 		$dropin = $this->dep( 'advanced_cache' );
 
 		if ( ! $dropin || ! $dropin->uninstall() ) {
-			wp_send_json_error( array( 'message' => __( 'drop-in 移除失败。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Failed to remove the drop-in.', 'at8-site-accelerator' ) ) );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'drop-in 已移除。', 'at8-site-accelerator' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Drop-in removed.', 'at8-site-accelerator' ) ) );
 	}
 
 	/**
@@ -438,7 +438,7 @@ final class Ajax {
 		$logger = $this->dep( 'logger' );
 		$logger->clear();
 
-		wp_send_json_success( array( 'message' => __( '日志已清空。', 'at8-site-accelerator' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Log cleared.', 'at8-site-accelerator' ) ) );
 	}
 
 	/**
@@ -457,8 +457,8 @@ final class Ajax {
 		wp_send_json_success(
 			array(
 				'message' => empty( $conflicts )
-					? __( '未发现已知冲突。', 'at8-site-accelerator' )
-					: __( '检测完成，详见下方列表。', 'at8-site-accelerator' ),
+					? __( 'No known conflicts found.', 'at8-site-accelerator' )
+					: __( 'Check complete; see the list below.', 'at8-site-accelerator' ),
 				'count'   => count( $conflicts ),
 			)
 		);
@@ -501,7 +501,7 @@ final class Ajax {
 		$data = json_decode( (string) $raw, true );
 
 		if ( ! is_array( $data ) || empty( $data['settings'] ) || ! is_array( $data['settings'] ) ) {
-			wp_send_json_error( array( 'message' => __( 'JSON 格式不正确，需包含 settings 对象。', 'at8-site-accelerator' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid JSON: a settings object is required.', 'at8-site-accelerator' ) ) );
 		}
 
 		/** @var Settings $settings */
@@ -521,6 +521,6 @@ final class Ajax {
 
 		do_action( 'at8sa_settings_saved' );
 
-		wp_send_json_success( array( 'message' => __( '设置已导入并生效。', 'at8-site-accelerator' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings imported and applied.', 'at8-site-accelerator' ) ) );
 	}
 }

@@ -51,7 +51,7 @@ final class Deactivator {
 		wp_clear_scheduled_hook( DatabaseCleanup::CRON_HOOK );
 
 		$logger = $container->get( \AT8SA\Support\Logger::class );
-		$logger->info( '插件已停用（设置与缓存目录保留）' );
+		$logger->info( 'Plugin deactivated (settings and cache directory kept)' );
 
 		/**
 		 * 停用后触发。

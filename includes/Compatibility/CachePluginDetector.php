@@ -166,7 +166,7 @@ final class CachePluginDetector {
 
 			if ( false === strpos( $head, 'AT8 Site Accelerator' ) ) {
 				$conflicts['foreign-dropin'] = array(
-					'name'     => __( '未知来源的 advanced-cache.php', 'at8-site-accelerator' ),
+					'name'     => __( 'advanced-cache.php from an unknown source', 'at8-site-accelerator' ),
 					'type'     => 'dropin',
 					'severity' => 'high',
 				);
@@ -290,7 +290,7 @@ final class CachePluginDetector {
 
 		return sprintf(
 			/* translators: %s: comma separated plugin names */
-			__( '检测到其它缓存/优化系统：%s。建议避免同时启用多个整页缓存，否则可能出现「页面内容不更新」或「样式错乱」。本插件不会自动停用任何插件。', 'at8-site-accelerator' ),
+			__( 'Another caching or optimization system was detected: %s. Running several full page caches at once can cause stale pages or broken styles. This plugin never deactivates other plugins.', 'at8-site-accelerator' ),
 			implode( '、', $names )
 		);
 	}

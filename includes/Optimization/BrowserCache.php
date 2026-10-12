@@ -98,15 +98,15 @@ final class BrowserCache {
 	public function nginx_rules() {
 		$ttl = $this->asset_ttl();
 
-		$rules  = "# ==== AT8 Site Accelerator: 静态资源浏览器缓存 ====\n";
-		$rules .= "# 把本段放入站点的 server { } 块内（或 include 本文件）。\n";
-		$rules .= "# 若你已有 location ~* \\.(css|js|...)$ 规则，请合并，不要重复声明。\n\n";
+		$rules  = "# ==== AT8 Site Accelerator: browser cache for static assets ====\n";
+		$rules .= "# Put this block inside your site's server { } block (or include this file).\n";
+		$rules .= "# If you already have a location ~* \\.(css|js|...)$ rule, merge them - do not declare it twice.\n\n";
 		$rules .= "location ~* \\.(?:css|js|mjs|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|avif|ico|mp4|webm|pdf)$ {\n";
 		$rules .= "    expires {$ttl}s;\n";
 		$rules .= "    add_header Cache-Control \"public, max-age={$ttl}, immutable\";\n";
 		$rules .= "    access_log off;\n";
 		$rules .= "}\n\n";
-		$rules .= "# HTML 不做长缓存（由插件整页缓存控制新鲜度）\n";
+		$rules .= "# HTML is not cached for a long time (freshness is handled by the page cache)\n";
 		$rules .= "location ~* \\.(?:html|php)$ {\n";
 		$rules .= "    add_header Cache-Control \"no-cache, must-revalidate\";\n";
 		$rules .= "}\n";
@@ -181,7 +181,7 @@ final class BrowserCache {
 		if ( ! is_file( $file ) || ! wp_is_writable( $file ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '未检测到可写的 .htaccess，请手动把规则片段粘贴到你的服务器配置中。', 'at8-site-accelerator' ),
+				'message' => __( 'No writable .htaccess was found. Please paste the rule snippet into your server configuration manually.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -190,7 +190,7 @@ final class BrowserCache {
 		if ( false !== strpos( $original, self::HTACCESS_BEGIN ) ) {
 			return array(
 				'ok'      => true,
-				'message' => __( '规则已存在，无需重复写入。', 'at8-site-accelerator' ),
+				'message' => __( 'The rules are already there; nothing was written again.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -199,7 +199,7 @@ final class BrowserCache {
 		if ( ! $this->write_file( $file, $updated ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '写入 .htaccess 失败。', 'at8-site-accelerator' ),
+				'message' => __( 'Failed to write .htaccess.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -209,19 +209,19 @@ final class BrowserCache {
 			if ( ! $this->restore_file( $file, $original ) ) {
 				return array(
 					'ok'      => false,
-					'message' => __( '写入 .htaccess 后校验未通过，且自动回滚失败，请手动检查该文件。', 'at8-site-accelerator' ),
+					'message' => __( 'Verification after writing .htaccess failed and the automatic rollback failed. Please check the file manually.', 'at8-site-accelerator' ),
 				);
 			}
 
 			return array(
 				'ok'      => false,
-				'message' => __( '写入 .htaccess 后校验未通过，已自动回滚。', 'at8-site-accelerator' ),
+				'message' => __( 'Verification after writing .htaccess failed and the change was rolled back automatically.', 'at8-site-accelerator' ),
 			);
 		}
 
 		return array(
 			'ok'      => true,
-			'message' => __( '规则已追加到 .htaccess 末尾。可在同一位置一键移除，插件不会在站点上留下任何备份文件。', 'at8-site-accelerator' ),
+			'message' => __( 'Rules appended to the end of .htaccess. You can remove them from the same place with one click; the plugin leaves no backup file on your site.', 'at8-site-accelerator' ),
 		);
 	}
 
@@ -236,7 +236,7 @@ final class BrowserCache {
 		if ( ! is_file( $file ) || ! wp_is_writable( $file ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '.htaccess 不可写。', 'at8-site-accelerator' ),
+				'message' => __( '.htaccess is not writable.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -251,14 +251,14 @@ final class BrowserCache {
 		if ( ! is_string( $updated ) || $updated === $original ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '未找到本插件写入的规则块。', 'at8-site-accelerator' ),
+				'message' => __( 'No rule block written by this plugin was found.', 'at8-site-accelerator' ),
 			);
 		}
 
 		if ( ! $this->write_file( $file, $updated ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '写入 .htaccess 失败。', 'at8-site-accelerator' ),
+				'message' => __( 'Failed to write .htaccess.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -266,19 +266,19 @@ final class BrowserCache {
 			if ( ! $this->restore_file( $file, $original ) ) {
 				return array(
 					'ok'      => false,
-					'message' => __( '移除 .htaccess 规则块后校验未通过，且自动回滚失败，请手动检查该文件。', 'at8-site-accelerator' ),
+					'message' => __( 'Verification after removing the .htaccess rule block failed and the automatic rollback failed. Please check the file manually.', 'at8-site-accelerator' ),
 				);
 			}
 
 			return array(
 				'ok'      => false,
-				'message' => __( '移除 .htaccess 规则块后校验未通过，已自动回滚。', 'at8-site-accelerator' ),
+				'message' => __( 'Verification after removing the .htaccess rule block failed and the change was rolled back automatically.', 'at8-site-accelerator' ),
 			);
 		}
 
 		return array(
 			'ok'      => true,
-			'message' => __( '规则块已移除。', 'at8-site-accelerator' ),
+			'message' => __( 'Rule block removed.', 'at8-site-accelerator' ),
 		);
 	}
 

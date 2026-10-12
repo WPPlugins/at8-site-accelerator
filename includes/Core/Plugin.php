@@ -109,6 +109,8 @@ final class Plugin {
 
 		$this->booted = true;
 
+		$this->load_textdomain();
+
 		$this->register_services();
 		$this->maybe_migrate();
 		$this->boot_shared();
@@ -118,6 +120,48 @@ final class Plugin {
 		}
 
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
+	}
+
+	/**
+	 * 加载本插件的语言包。
+	 *
+	 * 源语言是英文（`languages/at8-site-accelerator.pot` 由英文串生成），
+	 * 所以任何没有对应 `.mo` 的语言（含 en_US）都直接显示英文。
+	 * 目前随包发布简体（zh_CN）与繁体（zh_TW）两份；站点语言为 zh_HK / zh_MO
+	 * 时回退到繁体——WordPress 只按精确 locale 找文件，不会自己做
+	 * "zh_HK → zh_TW" 的兜底，所以这里显式映射一次。
+	 *
+	 * @return void
+	 */
+	private function load_textdomain() {
+		// WordPress 6.5 起 `load_plugin_textdomain()` 只登记语言目录，真正的加载
+		// 推迟到第一次调用 `__()` 时（JIT），而且**不再**经过 `plugin_locale`
+		// 过滤器——所以 zh_HK / zh_MO → zh_TW 的兜底只能做在 mofile 这一层。
+		add_filter(
+			'load_textdomain_mofile',
+			static function ( $mofile, $domain ) {
+				if ( 'at8-site-accelerator' !== $domain ) {
+					return $mofile;
+				}
+
+				if ( ! in_array( determine_locale(), array( 'zh_HK', 'zh_MO' ), true ) ) {
+					return $mofile;
+				}
+
+				// 站点自己放了 zh_HK 语言包就尊重它，只在缺失时才回退繁体。
+				if ( is_readable( $mofile ) ) {
+					return $mofile;
+				}
+
+				$fallback = dirname( $mofile ) . '/at8-site-accelerator-zh_TW.mo';
+
+				return is_readable( $fallback ) ? $fallback : $mofile;
+			},
+			10,
+			2
+		);
+
+		load_plugin_textdomain( 'at8-site-accelerator', false, dirname( AT8SA_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -438,7 +482,7 @@ final class Plugin {
 		}
 
 		if ( $dropin->install() ) {
-			$this->container->get( Logger::class )->info( 'advanced-cache.php 已按当前版本重装', array( 'version' => AT8SA_VERSION ) );
+			$this->container->get( Logger::class )->info( 'advanced-cache.php reinstalled for the current version', array( 'version' => AT8SA_VERSION ) );
 		}
 	}
 }

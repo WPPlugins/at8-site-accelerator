@@ -124,7 +124,7 @@ final class Purger {
 		// 缓存版本盐变了，drop-in 的运行时配置必须同步重写，否则它仍按旧盐读键。
 		$this->write_runtime_config();
 
-		$this->logger->info( '整站缓存已失效', array( 'entries' => $count ) );
+		$this->logger->info( 'Whole site cache invalidated', array( 'entries' => $count ) );
 
 		/**
 		 * 整站缓存失效后触发，供 CDN 等外部系统联动。

@@ -1,0 +1,1000 @@
+# AT8 Site Accelerator translation.
+# Copyright (C) 2026 AT8
+# This file is distributed under the same license as the AT8 Site Accelerator package.
+msgid ""
+msgstr ""
+"Project-Id-Version: AT8 Site Accelerator 3.0.7.0\n"
+"Report-Msgid-Bugs-To: https://github.com/361611074/at8-site-accelerator/issues\n"
+"POT-Creation-Date: 2026-10-11 23:45+0800\n"
+"PO-Revision-Date: 2026-10-11 23:45+0800\n"
+"Last-Translator: AT8\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " items"
+msgstr " 条"
+
+msgid "\"Disable on the front end\" only affects visitor pages; the admin (wp-admin) always keeps WordPress' own heartbeat so autosave and live notifications keep working. Pick \"reduce frequency\" if you also want to slow it down in the admin."
+msgstr "「前台禁用」只对访客页面生效，后台（wp-admin）始终保留 WordPress 自带的心跳，以免影响自动保存与实时通知。后台若也想降频请选「降低频率」。"
+
+msgid "\"Related pages only\" invalidates just the affected pages when content changes, which keeps the hit rate much higher."
+msgstr "「仅相关页面」在内容更新时只失效受影响的页面，命中率显著更高。"
+
+msgid "%1$s (currently %2$s items)"
+msgstr "%1$s（当前 %2$s 条）"
+
+msgid ".htaccess is not writable."
+msgstr ".htaccess 不可写。"
+
+msgid "1. Page cache"
+msgstr "① 页面缓存"
+
+msgid "10. Database cleanup"
+msgstr "⑩ 数据库清理"
+
+msgid "2. Cache invalidation"
+msgstr "② 缓存失效策略"
+
+msgid "3. Front-end link prefetching"
+msgstr "③ 前端链接预取"
+
+msgid "4. Browser caching"
+msgstr "④ 浏览器缓存"
+
+msgid "5. HTML minification"
+msgstr "⑤ HTML 压缩"
+
+msgid "6. Image lazy loading"
+msgstr "⑥ 图片懒加载"
+
+msgid "7. Image formats"
+msgstr "⑦ 图片格式"
+
+msgid "8. Front-end asset cleanup"
+msgstr "⑧ 前端资源精简"
+
+msgid "9. Admin cleanup"
+msgstr "⑨ 后台瘦身"
+
+msgid "<code>wp-content/advanced-cache.php</code> already exists and does not belong to this plugin, so installation was skipped to avoid breaking another caching system. Deactivate the other cache plugin or move that file away, then install again."
+msgstr "检测到 <code>wp-content/advanced-cache.php</code> 已存在且不属于本插件，为避免破坏其它缓存系统已跳过安装。请先停用其它缓存插件，或手动移走该文件后再安装。"
+
+msgid "A persistent object cache (such as Redis Object Cache) can cut database queries significantly. This plugin neither provides nor takes it over."
+msgstr "持久化对象缓存（如 Redis Object Cache）能显著减少数据库查询。本插件不提供也不接管它。"
+
+msgid "A trailing * means prefix matching (wp-postpass_* matches wp-postpass_abc123); without * the cookie name has to match exactly. Built-in entries already include wp-postpass_*, comment_author_*, wp_woocommerce_session_*, woocommerce_cart_hash and woocommerce_items_in_cart. Logged-in users always bypass the public cache; that rule is fixed and is not controlled by this cookie list."
+msgstr "以 * 结尾表示前缀匹配（如 wp-postpass_* 命中 wp-postpass_abc123）；不带 * 则要求 Cookie 名完全一致。内置已包含 wp-postpass_*、comment_author_*、wp_woocommerce_session_*、woocommerce_cart_hash、woocommerce_items_in_cart 等。登录用户始终绕过公共缓存；此规则固定生效，不受此 Cookie 列表控制。"
+
+msgid "AT8 Accelerator"
+msgstr "AT8 加速"
+
+msgid "AT8 Site Accelerator"
+msgstr ""
+
+msgid "AT8 Site Accelerator Pro"
+msgstr ""
+
+msgid "AT8 Site Accelerator requires PHP %1$s or higher; you are running %2$s. The plugin was not loaded."
+msgstr "AT8 Site Accelerator 需要 PHP %1$s 或更高版本，当前为 %2$s。插件未加载。"
+
+msgid "AT8 Site Accelerator requires WordPress %1$s or higher; you are running %2$s. The plugin was not loaded."
+msgstr "AT8 Site Accelerator 需要 WordPress %1$s 或更高版本，当前为 %2$s。插件未加载。"
+
+msgid "AT8 Site Accelerator: <code>WP_CACHE</code> is not enabled in <code>wp-config.php</code>, so the advanced cache drop-in has no effect. You can enable it with one click from %s (the original content is kept in memory and restored on failure; no backup file is created on disk)."
+msgstr "AT8 Site Accelerator：<code>wp-config.php</code> 中的 <code>WP_CACHE</code> 未启用，高级缓存 drop-in 不会生效。可到 %s 一键启用（原始内容先存内存，失败时尝试恢复，不创建磁盘备份）。"
+
+msgid "AT8 Site Accelerator: <code>advanced-cache.php</code> is not installed yet, so cache hits still boot WordPress first. You can install it from %s."
+msgstr "AT8 Site Accelerator：<code>advanced-cache.php</code> 尚未安装，缓存命中仍会先启动 WordPress。可到 %s 安装。"
+
+msgid "AT8 Site Accelerator: you have both \"Remove the ?ver= version from static assets\" and \"Long-lived static asset caching\" enabled. Visitors may keep using old CSS/JS after a theme or plugin update. Consider turning one of them off — see %s."
+msgstr "AT8 Site Accelerator：你同时开启了「移除静态资源 ?ver= 版本号」与「静态资源长缓存」。这会导致主题/插件更新后访客仍使用旧的 CSS/JS。建议关闭其中一项，详见 %s。"
+
+msgid "Active backend"
+msgstr "当前后端"
+
+msgid "Active theme"
+msgstr "当前主题"
+
+msgid "Administrator permissions required."
+msgstr "需要管理员权限。"
+
+msgid "Advanced cache drop-in"
+msgstr "高级缓存 drop-in"
+
+msgid "After the domain changes, the drop-in configuration has to be regenerated."
+msgstr "域名变更后需要重新生成 drop-in 配置。"
+
+msgid "Already exists"
+msgstr "已存在"
+
+msgid "Also invalidate the homepage when a post is saved"
+msgstr "保存文章时同时失效首页"
+
+msgid "Also lazy-load iframes"
+msgstr "同时对 iframe 启用懒加载"
+
+msgid "Also minify inline CSS / JS"
+msgstr "同时压缩内联 CSS / JS"
+
+msgid "Also removes the generator meta tag output by Elementor or your theme."
+msgstr "同时移除 Elementor / 主题输出的 generator 元标签。"
+
+msgid "Another caching or optimization system was detected: %s. Running several full page caches at once can cause stale pages or broken styles. This plugin never deactivates other plugins."
+msgstr "检测到其它缓存/优化系统：%s。建议避免同时启用多个整页缓存，否则可能出现「页面内容不更新」或「样式错乱」。本插件不会自动停用任何插件。"
+
+msgid "Apache / LiteSpeed"
+msgstr ""
+
+msgid "Auto drafts"
+msgstr "自动草稿"
+
+msgid "Automatic (Redis preferred, falls back to disk)"
+msgstr "自动（Redis 优先，不可用时降级磁盘）"
+
+msgid "Automatic cleanup schedule"
+msgstr "自动清理计划"
+
+msgid "Avoids prefetching every link on the page at once. Prefetching stops automatically when the tab moves to the background."
+msgstr "避免一次性预取全页链接。页面切到后台标签页时会自动停止。"
+
+msgid "Below 128M, large sites tend to run out of memory when clearing the cache or generating thumbnails."
+msgstr "低于 128M 时，大站点在清理缓存与生成缩略图时容易耗尽内存。"
+
+msgid "Cache backend"
+msgstr "缓存后端"
+
+msgid "Cache cleared"
+msgstr "缓存已清空"
+
+msgid "Cache cleared (%s cached pages processed)."
+msgstr "缓存已清空（处理 %s 个缓存页）。"
+
+msgid "Cache directory is writable"
+msgstr "缓存目录可写"
+
+msgid "Cache lifetime (seconds)"
+msgstr "缓存有效期（秒）"
+
+msgid "Cache size"
+msgstr "缓存占用"
+
+msgid "Cache switches"
+msgstr "缓存开关"
+
+msgid "Cache warm-up: queued, rate-limited generation of the whole site cache, with a progress indicator you can stop at any time"
+msgstr "缓存预热：队列化 + 限速地批量生成全站缓存，带进度显示，可随时停止"
+
+msgid "Cached pages"
+msgstr "已缓存页面数"
+
+msgid "Character set"
+msgstr "字符集"
+
+msgid "Check again"
+msgstr "重新检测"
+
+msgid "Check complete; see the list below."
+msgstr "检测完成，详见下方列表。"
+
+msgid "Cleanup complete."
+msgstr "清理完成。"
+
+msgid "Clear cache"
+msgstr "清空缓存"
+
+msgid "Clear log"
+msgstr "清空日志"
+
+msgid "Clear the cache of a single URL"
+msgstr "单个 URL 清缓存"
+
+msgid "Clear the whole AT8 Site Accelerator cache"
+msgstr "清空 AT8 Site Accelerator 的整站缓存"
+
+msgid "Clear the whole site cache"
+msgstr "清空整站缓存"
+
+msgid "Clear the whole site cache?"
+msgstr "确定清空整站缓存？"
+
+msgid "Clear this URL"
+msgstr "清理该 URL"
+
+msgid "Clearing failed; see the log."
+msgstr "清空失败，请查看日志。"
+
+msgid "Clearing the cache…"
+msgstr "正在清空缓存…"
+
+msgid "Clearing the whole site cache also bumps the cache version salt, so even if some old files survive deletion no visitor can be served them."
+msgstr "清空整站缓存会同时递增缓存版本盐，确保旧缓存即便删除不干净也不会被访客命中。"
+
+msgid "Comments in the trash"
+msgstr "回收站中的评论"
+
+msgid "Compatibility"
+msgstr "兼容性"
+
+msgid "Compatibility and diagnostics"
+msgstr "兼容与诊断"
+
+msgid "Conflict detection"
+msgstr "冲突检测"
+
+msgid "Cookies that bypass the cache (one per line)"
+msgstr "遇到这些 Cookie 时绕过缓存（每行一个）"
+
+msgid "Cooldown per link (seconds)"
+msgstr "同一链接冷却（秒）"
+
+msgid "Copied to the clipboard."
+msgstr "已复制到剪贴板。"
+
+msgid "Copy Apache rules"
+msgstr "复制 Apache 规则"
+
+msgid "Copy nginx rules"
+msgstr "复制 nginx 规则"
+
+msgid "Could not find an insertion point in wp-config.php. Please add this manually: define( 'WP_CACHE', true );"
+msgstr "未能在 wp-config.php 中定位插入点，请手动加入：define( 'WP_CACHE', true );"
+
+msgid "Current protocol"
+msgstr "当前协议"
+
+msgid "Database"
+msgstr "数据库"
+
+msgid "Database cleanup cannot be undone. Run it with the current selection?"
+msgstr "数据库清理不可撤销。确认按当前勾选项执行？"
+
+msgid "Database cleanup runs in batches and is not affected by this setting."
+msgstr "数据库清理是分批执行的，不受此项影响。"
+
+msgid "Default (15 seconds)"
+msgstr "默认（15 秒）"
+
+msgid "Deliberately conservative: only comments are removed and whitespace between tags is collapsed. The contents of pre / textarea / script / style / svg are preserved as-is. If the minified result drops below 40% of the original size, the minification is discarded, so a regex mishap can never break the page."
+msgstr "保守实现：只删注释、只在标签之间折叠空白。pre / textarea / script / style / svg 内容原样保留。压缩后体积低于原始 40% 时会自动放弃本次压缩，防止正则误伤。"
+
+msgid "Detected server type: %s. This plugin never rewrites your server configuration; copy the snippet below and merge it yourself (if you already have similar rules, merge them — do not declare them twice)."
+msgstr "检测到的服务器类型：%s。本插件不会自动改写你的服务器配置；请复制下方片段自行合并（若你已有同类规则，合并即可，不要重复声明）。"
+
+msgid "Disable Dashicons on the front end (visitors only)"
+msgstr "前台（非登录用户）禁用 Dashicons"
+
+msgid "Disable Gutenberg block styles on the front end"
+msgstr "前台禁用 Gutenberg 区块样式"
+
+msgid "Disable WP_CACHE"
+msgstr "停用 WP_CACHE"
+
+msgid "Disable jQuery Migrate"
+msgstr "禁用 jQuery Migrate"
+
+msgid "Disable on the front end (wp-admin is unaffected)"
+msgstr "前台禁用（wp-admin 不受影响）"
+
+msgid "Disable the emoji script"
+msgstr "禁用 Emoji 脚本"
+
+msgid "Disable wp-embed"
+msgstr "禁用 wp-embed"
+
+msgid "Disabled"
+msgstr "未启用"
+
+msgid "Does not exist"
+msgstr "不存在"
+
+msgid "Drop-in installed. Make sure WP_CACHE is true in wp-config.php as well."
+msgstr "drop-in 已安装。还需确保 wp-config.php 中 WP_CACHE 为 true。"
+
+msgid "Drop-in removed."
+msgstr "drop-in 已移除。"
+
+msgid "Emoji, wpicons, Gravatar and Elementor placeholder images are already excluded."
+msgstr "内置已排除 emoji、wpicons、gravatar、Elementor 占位图等。"
+
+msgid "Enable HTML minification"
+msgstr "启用 HTML 压缩"
+
+msgid "Enable WP_CACHE"
+msgstr "启用 WP_CACHE"
+
+msgid "Enable browser caching for static assets"
+msgstr "启用静态资源浏览器缓存"
+
+msgid "Enable image lazy loading"
+msgstr "启用图片懒加载"
+
+msgid "Enable link prefetching"
+msgstr "启用链接预取"
+
+msgid "Enable logging"
+msgstr "启用日志"
+
+msgid "Enable page caching for visitors"
+msgstr "启用访客页面缓存"
+
+msgid "Enable safe mode (pause caching)"
+msgstr "启用安全模式（暂停缓存）"
+
+msgid "Enable the advanced-cache.php advanced cache"
+msgstr "启用 advanced-cache.php 高级缓存"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Errors + warnings"
+msgstr "错误 + 警告"
+
+msgid "Errors + warnings + info"
+msgstr "错误 + 警告 + 信息"
+
+msgid "Errors only"
+msgstr "仅错误"
+
+msgid "Everything (including debug)"
+msgstr "全部（含调试）"
+
+msgid "Excluded URL keywords (one per line; a match means no caching)"
+msgstr "排除 URL 关键词（每行一个，命中即不缓存）"
+
+msgid "Excluded keywords (one per line; a match means the item is skipped)"
+msgstr "排除关键词（每行一个，命中则不处理）"
+
+msgid "Expired transients"
+msgstr "过期 transient"
+
+msgid "Export settings (download JSON)"
+msgstr "导出设置（下载 JSON）"
+
+msgid "Failed to read wp-config.php."
+msgstr "wp-config.php 读取失败。"
+
+msgid "Failed to remove the drop-in."
+msgstr "drop-in 移除失败。"
+
+msgid "Failed to write .htaccess."
+msgstr "写入 .htaccess 失败。"
+
+msgid "Failed to write the drop-in. Please check the permissions of the wp-content directory."
+msgstr "drop-in 写入失败，请检查 wp-content 目录权限。"
+
+msgid "Failed to write wp-config.php; restoring the original content was attempted."
+msgstr "写入 wp-config.php 失败，已尝试恢复原始内容。"
+
+msgid "For example fonts.googleapis.com. Only add domains you actually use; too many preconnect hints just waste connections."
+msgstr "例如 fonts.googleapis.com。只在确实用到时添加，过多的 preconnect 反而会浪费连接数。"
+
+msgid "Force Redis"
+msgstr "强制 Redis"
+
+msgid "Force disk"
+msgstr "强制磁盘"
+
+msgid "Full page cache + precise invalidation + browser caching + HTML minification + image lazy loading + WebP conversion + database cleanup. All data stays on your own server."
+msgstr "整页缓存 + 精准失效 + 浏览器缓存 + HTML 压缩 + 图片懒加载 + WebP 转换 + 数据库瘦身。所有数据都只留在你自己的服务器上。"
+
+msgid "GD WebP support"
+msgstr "GD WebP 支持"
+
+msgid "Generate WebP copies on upload"
+msgstr "上传时自动生成 WebP 副本"
+
+msgid "Go to settings"
+msgstr "前往设置"
+
+msgid "Good for CDNs and browser caching, but combined with long-lived static asset caching updates stop taking effect — the admin warns you about it."
+msgstr "利于 CDN 与浏览器缓存，但与静态资源长缓存同时开启时会导致更新不生效，后台会给出警告。"
+
+msgid "HTTPS"
+msgstr ""
+
+msgid "HTTPS is a prerequisite for browser caching, HTTP/2, Service Worker and similar features."
+msgstr "HTTPS 是浏览器缓存、HTTP/2、Service Worker 等能力的前提。"
+
+msgid "Heartbeat interval"
+msgstr "Heartbeat 心跳频率"
+
+msgid "Hide the browser / PHP version notices"
+msgstr "禁止浏览器 / PHP 版本检测提示"
+
+msgid "High risk"
+msgstr "高风险"
+
+msgid "Hover delay (ms)"
+msgstr "悬停延迟（毫秒）"
+
+msgid "If you also need the following, take a look at Pro:"
+msgstr "如果你还需要下面这些能力，可以了解 Pro 版本："
+
+msgid "Ignored query parameters (one per line, * prefix supported)"
+msgstr "忽略的 Query 参数（每行一个，支持前缀*）"
+
+msgid "Import / export settings"
+msgstr "设置导入 / 导出"
+
+msgid "Import settings"
+msgstr "导入设置"
+
+msgid "In auto mode Redis is preferred when it is reachable, otherwise the disk backend is used."
+msgstr "auto 模式下 Redis 可达时优先 Redis，否则用磁盘。"
+
+msgid "Includes indexes. Use Database cleanup to preview how many revisions and expired entries can be reclaimed."
+msgstr "含索引。可在「数据库清理」里预览可回收的修订版与过期数据。"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Install / update drop-in"
+msgstr "安装 / 更新 drop-in"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "Insufficient permissions."
+msgstr "权限不足。"
+
+msgid "Invalid JSON: a settings object is required."
+msgstr "JSON 格式不正确，需包含 settings 对象。"
+
+msgid "Invalidate the whole site"
+msgstr "整站失效"
+
+msgid "Invalidation and preloading"
+msgstr "失效与预加载"
+
+msgid "Invalidation scope when content is saved"
+msgstr "内容保存时的失效范围"
+
+msgid "Invalidation strategy"
+msgstr "失效策略"
+
+msgid "Keep the settings when the plugin is uninstalled"
+msgstr "卸载插件时保留设置数据"
+
+msgid "Keeping this on is strongly recommended. Adding lazy loading to the hero image is the most common self-inflicted optimization mistake."
+msgstr "强烈建议保持开启。给首屏大图加 lazy 是最常见的自伤式优化。"
+
+msgid "Learn about Pro"
+msgstr "了解 Pro"
+
+msgid "Legacy 2.x settings were detected and migrated automatically. Your switches and values are unchanged; the old option is kept in the database in case you want to roll back."
+msgstr "检测到 2.x 的旧设置，已自动迁移。原有开关与数值保持不变，旧选项仍保留在数据库中以便回滚。"
+
+msgid "License management: local development environments are licensed automatically"
+msgstr "许可证管理：本地开发环境自动免授权"
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Log cleared."
+msgstr "日志已清空。"
+
+msgid "Log file: %s (rotated automatically above 1 MB)"
+msgstr "日志文件：%s（超过 1MB 自动轮转）"
+
+msgid "Log level"
+msgstr "日志级别"
+
+msgid "Log prefetch debug output to the browser console"
+msgstr "在浏览器控制台输出预取调试日志"
+
+msgid "Low risk"
+msgstr "低风险"
+
+msgid "Marketing parameters such as UTM, fbclid, gclid and msclkid are ignored automatically, so tracking links do not create a pile of duplicate cache entries. Enter * to ignore the entire query string (use with care)."
+msgstr "内置已自动忽略 UTM、fbclid、gclid、msclkid 等营销参数，避免同一页面因追踪参数产生大量碎片缓存。填 * 表示忽略全部 query（谨慎）。"
+
+msgid "Max execution time"
+msgstr "最大执行时间"
+
+msgid "Maximum prefetches per page"
+msgstr "单页最多预取数"
+
+msgid "Memory limit"
+msgstr "内存上限"
+
+msgid "No"
+msgstr "否"
+
+msgid "No WP_CACHE definition written by this plugin was found; nothing to do."
+msgstr "未发现本插件写入的 WP_CACHE 定义，无需处理。"
+
+msgid "No cleanup item is selected. Choose what to clean up above first."
+msgstr "没有任何清理项被勾选，请先在上方选择要清理的内容。"
+
+msgid "No known conflicts found"
+msgstr "未发现已知冲突"
+
+msgid "No known conflicts found."
+msgstr "未发现已知冲突。"
+
+msgid "No log entries yet."
+msgstr "暂无日志。"
+
+msgid "No rule block written by this plugin was found."
+msgstr "未找到本插件写入的规则块。"
+
+msgid "No writable .htaccess was found. Please paste the rule snippet into your server configuration manually."
+msgstr "未检测到可写的 .htaccess，请手动把规则片段粘贴到你的服务器配置中。"
+
+msgid "None (not active)"
+msgstr "无（未生效）"
+
+msgid "Not active"
+msgstr "未生效"
+
+msgid "Not defined / false"
+msgstr "未定义 / false"
+
+msgid "Not installed"
+msgstr "未安装"
+
+msgid "Not supported"
+msgstr "不支持"
+
+msgid "Note"
+msgstr "注意"
+
+msgid "OK"
+msgstr "正常"
+
+msgid "OPcache"
+msgstr ""
+
+msgid "OPcache brings the cost of the drop-in reading its config file down to almost zero."
+msgstr "OPcache 能让 drop-in 读取配置文件的开销降到接近零。"
+
+msgid "Object cache"
+msgstr "对象缓存"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "On by default. When it is off, uninstalling deletes all of this plugin's options and temporary data (the cache directory is cleaned either way)."
+msgstr "默认保留。关闭后卸载会删除本插件的所有选项与临时数据（缓存目录无论开关都会清理）。"
+
+msgid "Once a day"
+msgstr "每天一次"
+
+msgid "Once a week"
+msgstr "每周一次"
+
+msgid "Only GET requests from logged-out visitors are cached. The admin, AJAX, REST, previews, search, 404, cart and checkout are always bypassed. Logged-in users never enter the public cache — the cache key does not distinguish users, so sharing it would show one visitor somebody else's page."
+msgstr "只缓存未登录访客的 GET 请求。后台、AJAX、REST、预览、搜索、404、购物车与结算页一律自动绕过。登录用户始终不进入公共缓存——缓存键不区分用户，共享会导致访客看到他人页面。"
+
+msgid "Only affects newly uploaded images; existing thumbnails are not deleted."
+msgstr "只影响新上传的图片，已有缩略图不会被删除。"
+
+msgid "Only collapses repeated whitespace inside inline <code>&lt;style&gt;</code>; inline JS is left alone (line breaks affect automatic semicolon insertion, so the risk is not worth it). If your theme already outputs compact inline CSS — usual for block themes — you will see no visible change."
+msgstr "只折叠内联 <code>&lt;style&gt;</code> 里的连续空白，不动内联 JS（JS 的换行影响自动分号插入，风险不成比例）。若你的主题输出的内联 CSS 本就紧凑（WordPress 区块主题通常如此），开启后不会有可观测变化。"
+
+msgid "Only hides the Site Health card on the dashboard and the Tools → Site Health menu; nothing else is affected. Turn this off while troubleshooting your site."
+msgstr "仅隐藏仪表盘上的站点健康卡片与「工具 → 站点健康」菜单，不影响其它任何东西。排查站点问题时建议关掉。"
+
+msgid "Only known caching and optimization plugins are detected; coverage is not exhaustive."
+msgstr "仅检测已知的缓存/优化插件，不覆盖全部可能性。"
+
+msgid "Only the cache directory of that URL is deleted (both the desktop and the mobile variant); other pages are untouched."
+msgstr "只删除该 URL 的缓存目录（含桌面与移动端两个变体），不影响其它页面。"
+
+msgid "Only the disk backend can report an exact count."
+msgstr "仅磁盘后端可精确统计。"
+
+msgid "Only these two version notice cards are hidden; the Site Health card and the Tools menu are unaffected."
+msgstr "只隐藏这两张版本提示卡片，不影响「站点健康」卡片与工具菜单。"
+
+msgid "Only this card is removed; Site Health and the browser / PHP version notices stay."
+msgstr "只移除这一张卡片，站点健康、浏览器与 PHP 版本提示都会保留。"
+
+msgid "Optimization"
+msgstr "优化"
+
+msgid "Optimize database tables (defragment)"
+msgstr "优化数据表（消除碎片）"
+
+msgid "Output DNS prefetch and preconnect hints for this site"
+msgstr "输出本站 DNS 预取与预连接"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "PHP"
+msgstr ""
+
+msgid "Page cache"
+msgstr "页面缓存"
+
+msgid "Page caching is currently off, so every page is rendered by PHP in real time."
+msgstr "页面缓存当前已关闭，所有页面都由 PHP 实时渲染。"
+
+msgid "Paste the exported JSON, then click Import"
+msgstr "粘贴导出的 JSON 后点击导入"
+
+msgid "Per-domain limit"
+msgstr "单域名上限"
+
+msgid "Please provide the URL to clear."
+msgstr "请提供要清理的 URL。"
+
+msgid "Post revisions"
+msgstr "文章修订版"
+
+msgid "Posts in the trash"
+msgstr "回收站中的文章"
+
+msgid "Prefetch links when they enter the viewport"
+msgstr "链接进入视口时预取"
+
+msgid "Prefetch strategies (multiple allowed)"
+msgstr "预取策略（可多选）"
+
+msgid "Preload the prefetch script itself"
+msgstr "预加载预取脚本本身"
+
+msgid "Preview counts"
+msgstr "预览数量"
+
+msgid "Prints <link rel=\"preload\" as=\"script\"> in <head> so the prefetch script is available earlier. It used to be called \"HTTP/2 Server Push\", but browsers removed that capability — what actually worked all along was resource preloading."
+msgstr "在 <head> 里输出 <link rel=\"preload\" as=\"script\">，让预取脚本更早可用。旧版叫「HTTP/2 Server Push」，但浏览器已移除该能力，实际生效的一直是资源预加载。"
+
+msgid "Pro"
+msgstr "高级版"
+
+msgid "Pro is a separate plugin that has to be uploaded and installed manually alongside this one; the free version does not download or install it for you."
+msgstr "Pro 是独立插件，需在本插件之外手动上传安装；免费版不提供自动下载或安装。"
+
+msgid "Purge the whole site (same as 2.x)"
+msgstr "整站清空（与 2.x 行为一致）"
+
+msgid "Quick actions"
+msgstr "快速操作"
+
+msgid "Reachable"
+msgstr "可达"
+
+msgid "Redis"
+msgstr ""
+
+msgid "Reduce frequency (60 seconds)"
+msgstr "降低频率（60 秒）"
+
+msgid "Related pages only"
+msgstr "仅相关页面"
+
+msgid "Related pages only (recommended, highest hit rate)"
+msgstr "仅相关页面（推荐，命中率最高）"
+
+msgid "Removal failed. Please delete the line marked \"Added by AT8 Site Accelerator\" manually."
+msgstr "移除失败，请手动删除带 \"Added by AT8 Site Accelerator\" 标记的那一行。"
+
+msgid "Remove \"Site Health\""
+msgstr "移除「站点健康」"
+
+msgid "Remove \"WordPress Events and News\""
+msgstr "移除「WordPress 活动与新闻」"
+
+msgid "Remove drop-in"
+msgstr "移除 drop-in"
+
+msgid "Remove the .htaccess rule block"
+msgstr "移除 .htaccess 规则块"
+
+msgid "Remove the ?ver= version from static assets"
+msgstr "移除静态资源 ?ver= 版本号"
+
+msgid "Remove the WordPress version number"
+msgstr "移除 WordPress 版本号输出"
+
+msgid "Requires rules delivered by the server configuration; the plugin provides an nginx snippet under Tools. Images that would end up larger after conversion are left alone. The WebP copy is removed when the attachment is deleted."
+msgstr "需要服务器配置下发规则，插件在「工具」里提供 nginx 片段。转换后体积反而变大的图片会自动放弃。删除附件时同步清理副本。"
+
+msgid "Reset to defaults"
+msgstr "重置为默认值"
+
+msgid "Risk"
+msgstr "风险"
+
+msgid "Risky combination: \"Remove the ?ver= version from static assets\" together with \"Long-lived static asset caching\". After a theme or plugin update, visitors may keep using old CSS/JS. Consider turning one of them off."
+msgstr "风险组合：「移除静态资源 ?ver= 版本号」与「静态资源长缓存」同时开启。主题或插件更新后，访客可能长期使用旧的 CSS/JS。建议关闭其中一项。"
+
+msgid "Rule block removed."
+msgstr "规则块已移除。"
+
+msgid "Rules appended to the end of .htaccess. You can remove them from the same place with one click; the plugin leaves no backup file on your site."
+msgstr "规则已追加到 .htaccess 末尾。可在同一位置一键移除，插件不会在站点上留下任何备份文件。"
+
+msgid "Run cleanup"
+msgstr "执行清理"
+
+msgid "Safe mode"
+msgstr "安全模式"
+
+msgid "Safe to turn off on classic themes; keep it if your pages are built with the block editor."
+msgstr "非区块主题可关；用区块编辑器写的页面建议保留。"
+
+msgid "Save settings"
+msgstr "保存设置"
+
+msgid "Saving rewrites the drop-in runtime config and clears the whole site cache, so old and new settings are never mixed."
+msgstr "保存设置会重写 drop-in 运行时配置并清空整站缓存，确保新旧配置不混用。"
+
+msgid "Separate cache for mobile"
+msgstr "为移动端单独缓存"
+
+msgid "Serve cache hits before WordPress even starts, for the largest TTFB gain. Make sure the drop-in is installed and WP_CACHE is enabled under Tools."
+msgstr "让缓存命中在 WordPress 启动前就返回，TTFB 收益最大。需要在「工具」里确保 drop-in 已安装且 WP_CACHE 已启用。"
+
+msgid "Server"
+msgstr "服务器"
+
+msgid "Server rules for static assets"
+msgstr "服务器静态资源规则"
+
+msgid "Server software"
+msgstr "服务器软件标识"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Settings imported and applied."
+msgstr "设置已导入并生效。"
+
+msgid "Settings reset to defaults and the cache was cleared."
+msgstr "设置已重置为默认值，缓存已清空。"
+
+msgid "Site address"
+msgstr "站点地址"
+
+msgid "Skip the first 2 above-the-fold images"
+msgstr "跳过首屏前 2 张图"
+
+msgid "Spam comments"
+msgstr "垃圾评论"
+
+msgid "Static asset cache (seconds)"
+msgstr "静态资源缓存（秒）"
+
+msgid "Stop generating the medium_large / 1536 / 2048 sizes"
+msgstr "不再生成 medium_large / 1536 / 2048 尺寸"
+
+msgid "Stops all cache reading, writing and invalidation immediately while keeping your settings and cache files. Handy when you need to know whether a problem is caused by caching — faster and more reversible than deactivating the plugin."
+msgstr "开启后立即停止所有缓存读写与失效，但保留设置与缓存文件。适合在排查\"某功能异常是否由缓存引起\"时使用——比停用插件更快、更可逆。"
+
+msgid "Structural changes — switching themes, activating or deactivating plugins, updates, menu edits, saving in Elementor — always invalidate the entire site regardless of the setting above, because they can affect any page."
+msgstr "切换主题、启停插件、升级、改菜单、Elementor 保存等结构性变更，无论上面的设置如何，一律整站失效——因为这类改动可能影响任意页面。"
+
+msgid "Supported"
+msgstr "支持"
+
+msgid "Switching the theme clears the whole site cache automatically."
+msgstr "切换主题会自动清空整站缓存。"
+
+msgid "Tables"
+msgstr "表数量"
+
+msgid "That URL has no cache entry (or does not belong to this site)."
+msgstr "该 URL 没有缓存记录（或不属于本站）。"
+
+msgid "The advanced cache drop-in is not installed, so cache hits still boot WordPress first. Install it from the Tools tab — the hit path gets noticeably faster."
+msgstr "高级缓存 drop-in 未安装：缓存命中时仍会先启动 WordPress。可在「工具」标签页安装，命中路径的收益会明显提升。"
+
+msgid "The advanced cache is active. Backend: %1$s, %2$s pages cached."
+msgstr "高级缓存已生效。当前后端：%1$s，已缓存 %2$s 个页面。"
+
+msgid "The advanced cache is disabled, so wp-config.php was not modified. You can enable it with one click under Tools if you need it."
+msgstr "未启用「高级缓存」，跳过写入 wp-config.php。需要时可在设置页「工具」中一键启用。"
+
+msgid "The cache for that URL was cleared."
+msgstr "该 URL 的缓存已清理。"
+
+msgid "The cache module is unavailable."
+msgstr "缓存模块不可用。"
+
+msgid "The database module is unavailable."
+msgstr "数据库模块不可用。"
+
+msgid "The disk backend counts index*.html files; the Redis backend counts the members of the index set."
+msgstr "磁盘后端统计 index*.html 文件数；Redis 后端统计索引集合成员数。"
+
+msgid "The disk backend needs wp-content/cache to be writable."
+msgstr "磁盘后端需要 wp-content/cache 可写。"
+
+msgid "The drop-in is in place, but WP_CACHE is not enabled in wp-config.php, so the drop-in will not be loaded. You can enable it with one click on the Tools tab."
+msgstr "drop-in 已就位，但 wp-config.php 中的 WP_CACHE 未启用，drop-in 不会被加载。可在「工具」标签页一键启用。"
+
+msgid "The drop-in is only loaded when WP_CACHE is true in wp-config.php."
+msgstr "drop-in 只有在 wp-config.php 里 WP_CACHE 为 true 时才会被加载。"
+
+msgid "The drop-in moves cache hits ahead of WordPress startup. Enabling WP_CACHE modifies wp-config.php: the original content of the file is kept in the memory of the current request (no backup copy is created on disk), integrity is verified right after writing, and if writing or verification fails the plugin tries to restore the original content from memory. If that automatic restore fails as well, you are told to check the file manually."
+msgstr "drop-in 把缓存命中提前到 WordPress 启动之前。启用 WP_CACHE 会修改 wp-config.php：写入前把文件的原始内容保存在当前请求的内存中（不创建任何磁盘备份副本），写入后立即做完整性校验；写入失败或校验失败时，会尝试用内存中的原始内容恢复。如果自动恢复也失败，会明确提示你手动检查该文件。"
+
+msgid "The exported JSON contains only this plugin's settings — no keys, accounts or site content. Importing runs exactly the same sanitizing flow as the settings form."
+msgstr "导出的 JSON 只包含本插件的设置项，不含任何密钥、账号或站点内容。导入时会走与后台表单完全相同的清洗流程。"
+
+msgid "The free version already includes a complete page cache, WebP, lazy loading, HTML minification, browser caching and database cleanup. No account, no connection to any external server."
+msgstr "本插件的免费版已经包含完整可用的页面缓存、WebP、懒加载、HTML 压缩、浏览器缓存与数据库瘦身，不需要账号、不连接任何外部服务器。"
+
+msgid "The log is written on your own server only, it is off by default and it is never sent anywhere. Strings that look like secret keys are masked automatically."
+msgstr "日志只写在本地服务器，默认关闭，绝不会发送到任何远程服务。日志中的密钥形态字符串会被自动脱敏。"
+
+msgid "The request failed. Please try again."
+msgstr "请求失败，请重试。"
+
+msgid "The rules are already there; nothing was written again."
+msgstr "规则已存在，无需重复写入。"
+
+msgid "The scheduled task only runs the items you have selected. It processes at most 5000 rows per run, so large sites do not time out."
+msgstr "定时任务只执行你已勾选的项目。单次最多处理 5000 行，避免大站点超时。"
+
+msgid "The template file is missing."
+msgstr "模板文件缺失。"
+
+msgid "These actions cannot be undone and are all off by default. Click \"Preview counts\" first to see how many rows would be deleted, then select and run. Your selection is saved when you run it — you do not need to click \"Save settings\" at the bottom first. Items in the trash and drafts cannot be restored from the WordPress admin once deleted."
+msgstr "这里的操作不可撤销，且默认全部关闭。请先点「预览数量」看清将要删除多少条，再勾选执行。勾选后直接点「执行清理」即可，勾选状态会随执行自动保存，无需先点底部的「保存设置」。回收站与草稿类项目删除后无法通过 WordPress 后台恢复。"
+
+msgid "These cache headers apply only to static assets such as CSS, JS and images, which your web server returns directly; copy the snippet for your server from the Tools tab. HTML pages are not included: page freshness is handled by this plugin's own page cache, and the browser is never told to cache HTML for a long time."
+msgstr "这里的缓存头只作用于 CSS/JS/图片等静态资源，由 Web 服务器直接返回；到「工具」标签页可以复制对应你服务器的规则片段。HTML 页面不在此列：页面内容的即时性由本插件的整页缓存机制控制，浏览器不做 HTML 长缓存。"
+
+msgid "Third-party cache / optimization plugin detection"
+msgstr "第三方缓存 / 优化插件检测"
+
+msgid "Third-party preconnect domains (one per line)"
+msgstr "第三方预连接域名（每行一个）"
+
+msgid "This plugin never deactivates other plugins. Running several full page caches at once leads to stale content or broken styles — you decide which one to keep."
+msgstr "本插件不会自动停用任何插件。同时启用多个整页缓存会导致\"内容不更新\"或\"样式错乱\"，请自行决定保留哪一个。"
+
+msgid "This plugin never deactivates other plugins; you decide which full page cache to keep."
+msgstr "本插件不会自动停用任何插件，请你自行决定保留哪一个整页缓存。"
+
+msgid "This plugin requires PHP 7.4 or higher."
+msgstr "本插件最低要求 PHP 7.4。"
+
+msgid "This plugin requires WordPress 5.8 or higher."
+msgstr "本插件最低要求 WordPress 5.8。"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Total data size"
+msgstr "数据总大小"
+
+msgid "Touch delay (ms)"
+msgstr "触摸延迟（毫秒）"
+
+msgid "Turn this off if an older plugin throws errors."
+msgstr "如遇旧插件报错请关闭。"
+
+msgid "Uninstall behavior"
+msgstr "卸载行为"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unreachable"
+msgstr "不可达"
+
+msgid "Uses the browser's native loading=\"lazy\" with no JavaScript at all. The first two images above the fold are explicitly marked eager and skipped, so LCP is not made worse."
+msgstr "使用浏览器原生的 loading=\"lazy\"，不引入任何 JavaScript。首屏前两张图会显式标记为 eager 并跳过懒加载，避免恶化 LCP。"
+
+msgid "Verification after removing the .htaccess rule block failed and the automatic rollback failed. Please check the file manually."
+msgstr "移除 .htaccess 规则块后校验未通过，且自动回滚失败，请手动检查该文件。"
+
+msgid "Verification after removing the .htaccess rule block failed and the change was rolled back automatically."
+msgstr "移除 .htaccess 规则块后校验未通过，已自动回滚。"
+
+msgid "Verification after writing .htaccess failed and the automatic rollback failed. Please check the file manually."
+msgstr "写入 .htaccess 后校验未通过，且自动回滚失败，请手动检查该文件。"
+
+msgid "Verification after writing .htaccess failed and the change was rolled back automatically."
+msgstr "写入 .htaccess 后校验未通过，已自动回滚。"
+
+msgid "Verification after writing wp-config.php failed and the change was rolled back automatically. Please add the WP_CACHE definition manually."
+msgstr "wp-config.php 写入后校验未通过，已自动回滚。请手动添加 WP_CACHE 定义。"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "View details"
+msgstr "查看详情"
+
+msgid "WP_CACHE constant"
+msgstr "WP_CACHE 常量"
+
+msgid "WP_CACHE enabled."
+msgstr "已启用 WP_CACHE。"
+
+msgid "WP_CACHE is enabled."
+msgstr "WP_CACHE 已启用。"
+
+msgid "Warm up automatically after publishing: warms up the new post or page right after it goes live"
+msgstr "发布后自动预热：文章或页面发布后自动预热该条内容"
+
+msgid "Web server"
+msgstr "Web 服务器"
+
+msgid "When a visitor hovers or touches a link, the target page is pulled into the browser cache ahead of time. It improves how fast the click feels; it does not create any cache on the server. Server-side bulk cache warm-up is a Pro feature."
+msgstr "访客鼠标悬停或触摸链接时，提前把目标页拉进浏览器缓存。它改善的是\"点下去之后的体感\"，不会让服务器产生缓存。服务端的批量缓存预热属于 Pro 功能。"
+
+msgid "When content changes, the plugin works out the affected set of URLs (the post, the homepage, the post type archive, its categories and parent categories, the author archive and pagination) and only deletes the cache of those pages."
+msgstr "内容更新时，插件会算出受影响的 URL 集合（文章页、首页、文章类型归档、所属分类与父分类、作者归档、分页），只删除这些页面的缓存。"
+
+msgid "When enabled, desktop and mobile each get their own copy, so a responsive theme that outputs different markup for mobile cannot serve the wrong variant. Vary: User-Agent is sent alongside."
+msgstr "开启后桌面与移动端各存一份，避免响应式主题给移动端输出不同结构时串页。会同时发送 Vary: User-Agent。"
+
+msgid "When it is not supported, WebP conversion is skipped silently and nothing else is affected."
+msgstr "不支持时 WebP 自动转换会静默跳过，不影响其它功能。"
+
+msgid "When off, every page is rendered by PHP in real time."
+msgstr "关闭后所有页面都由 PHP 实时渲染。"
+
+msgid "Without it, cache hits still boot WordPress first and you lose roughly half the benefit of the hit path."
+msgstr "未安装时缓存命中仍会先启动 WordPress，命中路径的收益会打对折。"
+
+msgid "WordPress"
+msgstr ""
+
+msgid "Working…"
+msgstr "处理中…"
+
+msgid "Write to .htaccess (restores the original content on failure)"
+msgstr "写入 .htaccess（失败时尝试恢复原内容）"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "advanced-cache drop-in"
+msgstr ""
+
+msgid "advanced-cache.php"
+msgstr ""
+
+msgid "advanced-cache.php from an unknown source"
+msgstr "未知来源的 advanced-cache.php"
+
+msgid "dns-prefetch — resolve DNS early"
+msgstr "dns-prefetch —— DNS 预解析"
+
+msgid "nginx"
+msgstr ""
+
+msgid "nginx users: copy the matching static asset cache rules snippet from this screen."
+msgstr "nginx 用户请在后台复制对应的静态资源缓存规则片段。"
+
+msgid "object-cache.php"
+msgstr ""
+
+msgid "preconnect — open the connection early"
+msgstr "preconnect —— 预建连接"
+
+msgid "prefetch — prefetch the HTML (recommended)"
+msgstr "prefetch —— 预取 HTML（推荐）"
+
+msgid "prerender — prerender the page (high bandwidth and CPU cost, use with care)"
+msgstr "prerender —— 预渲染（流量与 CPU 开销大，慎用）"
+
+msgid "wp-admin, wp-login, wp-json, xmlrpc.php, preview, admin-ajax, feed, ?s= and more are already excluded. Only list what you need on top of that."
+msgstr "内置已排除 wp-admin、wp-login、wp-json、xmlrpc.php、preview、admin-ajax、feed、?s= 等。此处只填你额外需要的。"
+
+msgid "wp-config.php already defines WP_CACHE and it cannot be rewritten automatically. Please set it to true manually."
+msgstr "wp-config.php 中已有 WP_CACHE 定义且无法自动改写，请手动设为 true。"
+
+msgid "wp-config.php failed verification and the automatic rollback failed. Please check the file manually."
+msgstr "wp-config.php 校验未通过且自动回滚失败，请手动检查该文件。"
+
+msgid "wp-config.php is not writable. Please add this line manually: define( 'WP_CACHE', true );"
+msgstr "wp-config.php 不可写，请手动在文件中加入：define( 'WP_CACHE', true );"
+
+msgid "wp-config.php is not writable. Please remove the WP_CACHE definition manually."
+msgstr "wp-config.php 不可写，请手动移除 WP_CACHE 定义。"
+
+msgid "⚠ Deleted items cannot be restored from the admin."
+msgstr "⚠ 删除后不可从后台恢复。"

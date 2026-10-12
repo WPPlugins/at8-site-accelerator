@@ -266,7 +266,7 @@ final class CacheEngine {
 
 		// Elementor 样式就绪护栏：宁可少缓存一次，也不吐出样式 404 的陈旧页。
 		if ( $this->has_missing_elementor_css( $buffer ) ) {
-			$this->logger->warning( 'Elementor post CSS 尚未就绪，放弃本次缓存', array( 'uri' => RequestGuard::uri( $this->runtime_config() ) ) );
+			$this->logger->warning( 'Elementor post CSS is not ready yet; skipping caching for this request', array( 'uri' => RequestGuard::uri( $this->runtime_config() ) ) );
 
 			return $buffer;
 		}

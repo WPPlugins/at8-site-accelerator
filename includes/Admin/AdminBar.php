@@ -44,11 +44,11 @@ final class AdminBar {
 			array(
 				'id'    => 'at8sa-purge',
 				'title' => '<span class="ab-icon dashicons-performance"></span>'
-					. '<span class="ab-label">' . esc_html__( '清空缓存', 'at8-site-accelerator' ) . '</span>',
+					. '<span class="ab-label">' . esc_html__( 'Clear cache', 'at8-site-accelerator' ) . '</span>',
 				'href'  => '#',
 				'meta'  => array(
 					'class' => 'at8sa-purge-bar',
-					'title' => __( '清空 AT8 Site Accelerator 的整站缓存', 'at8-site-accelerator' ),
+					'title' => __( 'Clear the whole AT8 Site Accelerator cache', 'at8-site-accelerator' ),
 				),
 			)
 		);
@@ -68,10 +68,10 @@ final class AdminBar {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( Ajax::NONCE ),
 			'i18n'    => array(
-				'working' => __( '正在清空缓存…', 'at8-site-accelerator' ),
-				'done'    => __( '缓存已清空', 'at8-site-accelerator' ),
-				'failed'  => __( '清空失败，请查看日志。', 'at8-site-accelerator' ),
-				'confirm' => __( '确定清空整站缓存？', 'at8-site-accelerator' ),
+				'working' => __( 'Clearing the cache…', 'at8-site-accelerator' ),
+				'done'    => __( 'Cache cleared', 'at8-site-accelerator' ),
+				'failed'  => __( 'Clearing failed; see the log.', 'at8-site-accelerator' ),
+				'confirm' => __( 'Clear the whole site cache?', 'at8-site-accelerator' ),
 			),
 		);
 		?>

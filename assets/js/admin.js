@@ -274,7 +274,9 @@
 		Object.keys(items).forEach(function (key) {
 			var item = items[key];
 			var line = document.createElement('li');
-			line.textContent = item.label + '：' + Number(item.count).toLocaleString() + ' 条';
+			// 「条」等量词随站点语言走，由服务端通过 AT8SA_Admin.i18n.countUnit 下发。
+			var unit = (window.AT8SA_Admin && window.AT8SA_Admin.i18n && window.AT8SA_Admin.i18n.countUnit) || ' items';
+			line.textContent = item.label + ': ' + Number(item.count).toLocaleString() + unit;
 			list.appendChild(line);
 		});
 

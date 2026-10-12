@@ -126,49 +126,49 @@ final class Diagnostics {
 		);
 
 		return array(
-			'label' => __( '页面缓存', 'at8-site-accelerator' ),
+			'label' => __( 'Page cache', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
-					'label'  => __( '缓存开关', 'at8-site-accelerator' ),
-					'value'  => $this->settings->is_on( 'page_cache' ) ? __( '已启用', 'at8-site-accelerator' ) : __( '已关闭', 'at8-site-accelerator' ),
+					'label'  => __( 'Cache switches', 'at8-site-accelerator' ),
+					'value'  => $this->settings->is_on( 'page_cache' ) ? __( 'Enabled', 'at8-site-accelerator' ) : __( 'Disabled', 'at8-site-accelerator' ),
 					'status' => $this->settings->is_on( 'page_cache' ) ? 'good' : 'warn',
-					'note'   => __( '关闭后所有页面都由 PHP 实时渲染。', 'at8-site-accelerator' ),
+					'note'   => __( 'When off, every page is rendered by PHP in real time.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '当前后端', 'at8-site-accelerator' ),
-					'value'  => $backend ? $backend->name() : __( '无（未生效）', 'at8-site-accelerator' ),
+					'label'  => __( 'Active backend', 'at8-site-accelerator' ),
+					'value'  => $backend ? $backend->name() : __( 'None (not active)', 'at8-site-accelerator' ),
 					'status' => $backend ? 'good' : 'warn',
-					'note'   => __( 'auto 模式下 Redis 可达时优先 Redis，否则用磁盘。', 'at8-site-accelerator' ),
+					'note'   => __( 'In auto mode Redis is preferred when it is reachable, otherwise the disk backend is used.', 'at8-site-accelerator' ),
 				),
 				array(
 					'label'  => __( 'advanced-cache drop-in', 'at8-site-accelerator' ),
-					'value'  => $this->advanced_cache->is_installed() ? __( '已安装', 'at8-site-accelerator' ) : __( '未安装', 'at8-site-accelerator' ),
+					'value'  => $this->advanced_cache->is_installed() ? __( 'Installed', 'at8-site-accelerator' ) : __( 'Not installed', 'at8-site-accelerator' ),
 					'status' => $this->advanced_cache->is_installed() ? 'good' : 'warn',
-					'note'   => __( '未安装时缓存命中仍会先启动 WordPress，命中路径的收益会打对折。', 'at8-site-accelerator' ),
+					'note'   => __( 'Without it, cache hits still boot WordPress first and you lose roughly half the benefit of the hit path.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( 'WP_CACHE 常量', 'at8-site-accelerator' ),
-					'value'  => $this->advanced_cache->is_wp_cache_enabled() ? 'true' : __( '未定义 / false', 'at8-site-accelerator' ),
+					'label'  => __( 'WP_CACHE constant', 'at8-site-accelerator' ),
+					'value'  => $this->advanced_cache->is_wp_cache_enabled() ? 'true' : __( 'Not defined / false', 'at8-site-accelerator' ),
 					'status' => $this->advanced_cache->is_wp_cache_enabled() ? 'good' : 'warn',
-					'note'   => __( 'drop-in 只有在 wp-config.php 里 WP_CACHE 为 true 时才会被加载。', 'at8-site-accelerator' ),
+					'note'   => __( 'The drop-in is only loaded when WP_CACHE is true in wp-config.php.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '已缓存页面数', 'at8-site-accelerator' ),
+					'label'  => __( 'Cached pages', 'at8-site-accelerator' ),
 					'value'  => number_format_i18n( (int) $stats['count'] ),
 					'status' => (int) $stats['count'] > 0 ? 'good' : 'info',
-					'note'   => __( '磁盘后端统计 index*.html 文件数；Redis 后端统计索引集合成员数。', 'at8-site-accelerator' ),
+					'note'   => __( 'The disk backend counts index*.html files; the Redis backend counts the members of the index set.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '缓存占用', 'at8-site-accelerator' ),
+					'label'  => __( 'Cache size', 'at8-site-accelerator' ),
 					'value'  => size_format( (int) $stats['bytes'], 2 ),
 					'status' => 'info',
-					'note'   => __( '仅磁盘后端可精确统计。', 'at8-site-accelerator' ),
+					'note'   => __( 'Only the disk backend can report an exact count.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '失效策略', 'at8-site-accelerator' ),
-					'value'  => 'all' === $this->settings->get( 'purge_scope' ) ? __( '整站失效', 'at8-site-accelerator' ) : __( '仅相关页面', 'at8-site-accelerator' ),
+					'label'  => __( 'Invalidation strategy', 'at8-site-accelerator' ),
+					'value'  => 'all' === $this->settings->get( 'purge_scope' ) ? __( 'Invalidate the whole site', 'at8-site-accelerator' ) : __( 'Related pages only', 'at8-site-accelerator' ),
 					'status' => 'all' === $this->settings->get( 'purge_scope' ) ? 'warn' : 'good',
-					'note'   => __( '「仅相关页面」在内容更新时只失效受影响的页面，命中率显著更高。', 'at8-site-accelerator' ),
+					'note'   => __( '"Related pages only" invalidates just the affected pages when content changes, which keeps the hit rate much higher.', 'at8-site-accelerator' ),
 				),
 			),
 		);
@@ -183,13 +183,13 @@ final class Diagnostics {
 		$has_dropin = is_file( WP_CONTENT_DIR . '/object-cache.php' );
 
 		return array(
-			'label' => __( '对象缓存', 'at8-site-accelerator' ),
+			'label' => __( 'Object cache', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
 					'label'  => __( 'object-cache.php', 'at8-site-accelerator' ),
-					'value'  => $has_dropin ? __( '已存在', 'at8-site-accelerator' ) : __( '不存在', 'at8-site-accelerator' ),
+					'value'  => $has_dropin ? __( 'Already exists', 'at8-site-accelerator' ) : __( 'Does not exist', 'at8-site-accelerator' ),
 					'status' => $has_dropin ? 'good' : 'info',
-					'note'   => __( '持久化对象缓存（如 Redis Object Cache）能显著减少数据库查询。本插件不提供也不接管它。', 'at8-site-accelerator' ),
+					'note'   => __( 'A persistent object cache (such as Redis Object Cache) can cut database queries significantly. This plugin neither provides nor takes it over.', 'at8-site-accelerator' ),
 				),
 			),
 		);
@@ -207,34 +207,34 @@ final class Diagnostics {
 			'label' => __( 'PHP', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
-					'label'  => __( '版本', 'at8-site-accelerator' ),
+					'label'  => __( 'Version', 'at8-site-accelerator' ),
 					'value'  => PHP_VERSION,
 					'status' => version_compare( PHP_VERSION, '7.4', '>=' ) ? 'good' : 'warn',
-					'note'   => __( '本插件最低要求 PHP 7.4。', 'at8-site-accelerator' ),
+					'note'   => __( 'This plugin requires PHP 7.4 or higher.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '内存上限', 'at8-site-accelerator' ),
+					'label'  => __( 'Memory limit', 'at8-site-accelerator' ),
 					'value'  => $memory > 0 ? size_format( $memory, 0 ) : (string) ini_get( 'memory_limit' ),
 					'status' => ( $memory >= 134217728 || $memory <= 0 ) ? 'good' : 'warn',
-					'note'   => __( '低于 128M 时，大站点在清理缓存与生成缩略图时容易耗尽内存。', 'at8-site-accelerator' ),
+					'note'   => __( 'Below 128M, large sites tend to run out of memory when clearing the cache or generating thumbnails.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '最大执行时间', 'at8-site-accelerator' ),
+					'label'  => __( 'Max execution time', 'at8-site-accelerator' ),
 					'value'  => (int) ini_get( 'max_execution_time' ) . 's',
 					'status' => 'info',
-					'note'   => __( '数据库清理是分批执行的，不受此项影响。', 'at8-site-accelerator' ),
+					'note'   => __( 'Database cleanup runs in batches and is not affected by this setting.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( 'GD WebP 支持', 'at8-site-accelerator' ),
-					'value'  => $this->webp->supported() ? __( '支持', 'at8-site-accelerator' ) : __( '不支持', 'at8-site-accelerator' ),
+					'label'  => __( 'GD WebP support', 'at8-site-accelerator' ),
+					'value'  => $this->webp->supported() ? __( 'Supported', 'at8-site-accelerator' ) : __( 'Not supported', 'at8-site-accelerator' ),
 					'status' => $this->webp->supported() ? 'good' : 'info',
-					'note'   => __( '不支持时 WebP 自动转换会静默跳过，不影响其它功能。', 'at8-site-accelerator' ),
+					'note'   => __( 'When it is not supported, WebP conversion is skipped silently and nothing else is affected.', 'at8-site-accelerator' ),
 				),
 				array(
 					'label'  => __( 'OPcache', 'at8-site-accelerator' ),
-					'value'  => function_exists( 'opcache_get_status' ) ? __( '已启用', 'at8-site-accelerator' ) : __( '未启用', 'at8-site-accelerator' ),
+					'value'  => function_exists( 'opcache_get_status' ) ? __( 'Enabled', 'at8-site-accelerator' ) : __( 'Disabled', 'at8-site-accelerator' ),
 					'status' => function_exists( 'opcache_get_status' ) ? 'good' : 'info',
-					'note'   => __( 'OPcache 能让 drop-in 读取配置文件的开销降到接近零。', 'at8-site-accelerator' ),
+					'note'   => __( 'OPcache brings the cost of the drop-in reading its config file down to almost zero.', 'at8-site-accelerator' ),
 				),
 			),
 		);
@@ -252,25 +252,25 @@ final class Diagnostics {
 			'label' => __( 'WordPress', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
-					'label'  => __( '版本', 'at8-site-accelerator' ),
+					'label'  => __( 'Version', 'at8-site-accelerator' ),
 					'value'  => get_bloginfo( 'version' ),
 					'status' => version_compare( get_bloginfo( 'version' ), '5.8', '>=' ) ? 'good' : 'warn',
-					'note'   => __( '本插件最低要求 WordPress 5.8。', 'at8-site-accelerator' ),
+					'note'   => __( 'This plugin requires WordPress 5.8 or higher.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '当前主题', 'at8-site-accelerator' ),
+					'label'  => __( 'Active theme', 'at8-site-accelerator' ),
 					'value'  => $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ),
 					'status' => 'info',
-					'note'   => __( '切换主题会自动清空整站缓存。', 'at8-site-accelerator' ),
+					'note'   => __( 'Switching the theme clears the whole site cache automatically.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '站点地址', 'at8-site-accelerator' ),
+					'label'  => __( 'Site address', 'at8-site-accelerator' ),
 					'value'  => home_url(),
 					'status' => 'info',
-					'note'   => __( '域名变更后需要重新生成 drop-in 配置。', 'at8-site-accelerator' ),
+					'note'   => __( 'After the domain changes, the drop-in configuration has to be regenerated.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '字符集', 'at8-site-accelerator' ),
+					'label'  => __( 'Character set', 'at8-site-accelerator' ),
 					'value'  => get_bloginfo( 'charset' ),
 					'status' => 'info',
 					'note'   => '',
@@ -291,26 +291,26 @@ final class Diagnostics {
 			'nginx'     => 'nginx',
 			'apache'    => 'Apache',
 			'litespeed' => 'LiteSpeed',
-			'unknown'   => __( '未知', 'at8-site-accelerator' ),
+			'unknown'   => __( 'Unknown', 'at8-site-accelerator' ),
 		);
 
 		return array(
-			'label' => __( '服务器', 'at8-site-accelerator' ),
+			'label' => __( 'Server', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
-					'label'  => __( 'Web 服务器', 'at8-site-accelerator' ),
+					'label'  => __( 'Web server', 'at8-site-accelerator' ),
 					'value'  => isset( $labels[ $type ] ) ? $labels[ $type ] : $labels['unknown'],
 					'status' => 'info',
-					'note'   => __( 'nginx 用户请在后台复制对应的静态资源缓存规则片段。', 'at8-site-accelerator' ),
+					'note'   => __( 'nginx users: copy the matching static asset cache rules snippet from this screen.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '缓存目录可写', 'at8-site-accelerator' ),
-					'value'  => wp_is_writable( WP_CONTENT_DIR . '/cache' ) || wp_mkdir_p( WP_CONTENT_DIR . '/cache' ) ? __( '是', 'at8-site-accelerator' ) : __( '否', 'at8-site-accelerator' ),
+					'label'  => __( 'Cache directory is writable', 'at8-site-accelerator' ),
+					'value'  => wp_is_writable( WP_CONTENT_DIR . '/cache' ) || wp_mkdir_p( WP_CONTENT_DIR . '/cache' ) ? __( 'Yes', 'at8-site-accelerator' ) : __( 'No', 'at8-site-accelerator' ),
 					'status' => wp_is_writable( WP_CONTENT_DIR ) ? 'good' : 'warn',
-					'note'   => __( '磁盘后端需要 wp-content/cache 可写。', 'at8-site-accelerator' ),
+					'note'   => __( 'The disk backend needs wp-content/cache to be writable.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '服务器软件标识', 'at8-site-accelerator' ),
+					'label'  => __( 'Server software', 'at8-site-accelerator' ),
 					'value'  => isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '',
 					'status' => 'info',
 					'note'   => '',
@@ -331,10 +331,10 @@ final class Diagnostics {
 			'label' => __( 'HTTPS', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
-					'label'  => __( '当前协议', 'at8-site-accelerator' ),
+					'label'  => __( 'Current protocol', 'at8-site-accelerator' ),
 					'value'  => $is_ssl ? 'HTTPS' : 'HTTP',
 					'status' => $is_ssl ? 'good' : 'warn',
-					'note'   => __( 'HTTPS 是浏览器缓存、HTTP/2、Service Worker 等能力的前提。', 'at8-site-accelerator' ),
+					'note'   => __( 'HTTPS is a prerequisite for browser caching, HTTP/2, Service Worker and similar features.', 'at8-site-accelerator' ),
 				),
 			),
 		);
@@ -361,22 +361,22 @@ final class Diagnostics {
 		}
 
 		return array(
-			'label' => __( '数据库', 'at8-site-accelerator' ),
+			'label' => __( 'Database', 'at8-site-accelerator' ),
 			'items' => array(
 				array(
-					'label'  => __( '版本', 'at8-site-accelerator' ),
+					'label'  => __( 'Version', 'at8-site-accelerator' ),
 					'value'  => $wpdb->db_version(),
 					'status' => 'info',
 					'note'   => '',
 				),
 				array(
-					'label'  => __( '数据总大小', 'at8-site-accelerator' ),
+					'label'  => __( 'Total data size', 'at8-site-accelerator' ),
 					'value'  => size_format( $size, 2 ),
 					'status' => 'info',
-					'note'   => __( '含索引。可在「数据库清理」里预览可回收的修订版与过期数据。', 'at8-site-accelerator' ),
+					'note'   => __( 'Includes indexes. Use Database cleanup to preview how many revisions and expired entries can be reclaimed.', 'at8-site-accelerator' ),
 				),
 				array(
-					'label'  => __( '表数量', 'at8-site-accelerator' ),
+					'label'  => __( 'Tables', 'at8-site-accelerator' ),
 					'value'  => (string) count( (array) $wpdb->tables( 'all', false ) ),
 					'status' => 'info',
 					'note'   => '',
@@ -396,10 +396,10 @@ final class Diagnostics {
 
 		if ( empty( $conflicts ) ) {
 			$items[] = array(
-				'label'  => __( '冲突检测', 'at8-site-accelerator' ),
-				'value'  => __( '未发现已知冲突', 'at8-site-accelerator' ),
+				'label'  => __( 'Conflict detection', 'at8-site-accelerator' ),
+				'value'  => __( 'No known conflicts found', 'at8-site-accelerator' ),
 				'status' => 'good',
-				'note'   => __( '仅检测已知的缓存/优化插件，不覆盖全部可能性。', 'at8-site-accelerator' ),
+				'note'   => __( 'Only known caching and optimization plugins are detected; coverage is not exhaustive.', 'at8-site-accelerator' ),
 			);
 		} else {
 			foreach ( $conflicts as $conflict ) {
@@ -407,13 +407,13 @@ final class Diagnostics {
 					'label'  => isset( $conflict['name'] ) ? $conflict['name'] : '',
 					'value'  => isset( $conflict['type'] ) ? $conflict['type'] : '',
 					'status' => ( isset( $conflict['severity'] ) && 'high' === $conflict['severity'] ) ? 'warn' : 'info',
-					'note'   => __( '本插件不会自动停用任何插件，请你自行决定保留哪一个整页缓存。', 'at8-site-accelerator' ),
+					'note'   => __( 'This plugin never deactivates other plugins; you decide which full page cache to keep.', 'at8-site-accelerator' ),
 				);
 			}
 		}
 
 		return array(
-			'label' => __( '兼容性', 'at8-site-accelerator' ),
+			'label' => __( 'Compatibility', 'at8-site-accelerator' ),
 			'items' => $items,
 		);
 	}

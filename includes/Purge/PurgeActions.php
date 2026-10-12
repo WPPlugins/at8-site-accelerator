@@ -232,7 +232,7 @@ final class PurgeActions {
 		}
 
 		$this->logger->info(
-			'文章相关缓存已失效',
+			'Cache of the related post pages invalidated',
 			array(
 				'post_id' => $post->ID,
 				'urls'    => $count,

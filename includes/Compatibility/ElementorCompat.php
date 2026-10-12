@@ -158,7 +158,7 @@ final class ElementorCompat {
 			// Logger 会按 log_enabled / log_level 决定是否落盘，并做密钥脱敏
 			// （计划书 §78 / §79）。裸 error_log() 两样都没有。
 			$this->logger->error(
-				'Elementor CSS 重建失败',
+				'Elementor CSS regeneration failed',
 				array(
 					'post_id' => (int) $post_id,
 					'reason'  => $e->getMessage(),

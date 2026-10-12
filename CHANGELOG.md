@@ -6,6 +6,24 @@
 
 ---
 
+## 3.0.7.0 — 默认语言改为英文，随包发布简体 / 繁体语言包
+
+**背景**：源码里的界面文案原本直接用中文书写，导致非中文站点（含 en_US）也显示中文，
+也不符合 WordPress.org「源语言为英文」的惯例。
+
+**改动**：
+
+- 全部 316 条界面文案改为英文源串（`languages/at8-site-accelerator.pot` 现在由英文串生成）
+- 随包发布 `at8-site-accelerator-zh_CN.po/.mo` 与 `at8-site-accelerator-zh_TW.po/.mo`
+- `Plugin::load_textdomain()`：补上此前**缺失的** `load_plugin_textdomain()` 调用
+  （之前就算放了 `.mo` 也永远不会被加载），并对 `zh_HK` / `zh_MO` 兜底到繁体
+- 后台 JS 的计数单位（条 / items）改由服务端 `AT8SA_Admin.i18n.countUnit` 下发
+- 插件写入的日志消息统一为英文（后台日志面板因此显示英文），便于原样粘贴求助
+
+**未翻译项**：PHP / Redis / WordPress / nginx / OPcache 等术语在简繁两种语言里保持英文。
+
+---
+
 ## 3.0.6.4 — WordPress.org 提交前终审整改：整页缓存写入安全 + drop-in 归属判定收紧
 
 依据《WordPress.org 提交前安全整改任务书》（基线 v3.0.6.3）完成审计与修复。

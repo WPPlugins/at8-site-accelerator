@@ -36,7 +36,7 @@
 
 	function log(message, type) {
 		if (config.debug && window.console) {
-			(window.console[type] || window.console.log)('[AT8 预加载]', message);
+			(window.console[type] || window.console.log)('[AT8 Preload]', message);
 		}
 	}
 
@@ -188,9 +188,9 @@
 				document.head.appendChild(link);
 			}
 
-			log('已预取 ' + url);
+			log('Prefetched ' + url);
 		} catch (e) {
-			log('预取失败：' + e.message, 'error');
+			log('Prefetch failed: ' + e.message, 'error');
 		}
 	}
 
@@ -261,7 +261,7 @@
 	 * ------------------------------------------------------------ */
 
 	if (!networkAllows()) {
-		log('网络条件不适合预取，已跳过初始化');
+		log('Network conditions are not suitable for prefetching; initialization skipped');
 		return;
 	}
 
@@ -319,7 +319,7 @@
 
 		if (document.hidden) {
 			observer.disconnect();
-			log('页面隐藏，已停止视口观察');
+			log('Page hidden; viewport observation stopped');
 		} else {
 			Array.prototype.slice.call(document.querySelectorAll('a[href]')).forEach(function (link) {
 				observer.observe(link);
@@ -327,5 +327,5 @@
 		}
 	});
 
-	log('预取器已启动');
+	log('Prefetcher started');
 })();

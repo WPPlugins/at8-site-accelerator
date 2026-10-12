@@ -66,7 +66,7 @@ final class DiagnosticsController {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new \WP_Error(
 				'at8sa_forbidden',
-				__( '需要管理员权限。', 'at8-site-accelerator' ),
+				__( 'Administrator permissions required.', 'at8-site-accelerator' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

@@ -90,7 +90,7 @@ final class BackendFactory {
 				return $this->resolved;
 			}
 
-			$this->logger->warning( 'cache_backend=redis 但 Redis 不可达，本请求不缓存' );
+			$this->logger->warning( 'cache_backend=redis but Redis is unreachable; this request is not cached' );
 			$this->resolved = false;
 
 			return false;

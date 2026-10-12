@@ -129,7 +129,7 @@ final class AdvancedCache {
 			return '';
 		}
 
-		return __( '检测到 <code>wp-content/advanced-cache.php</code> 已存在且不属于本插件，为避免破坏其它缓存系统已跳过安装。请先停用其它缓存插件，或手动移走该文件后再安装。', 'at8-site-accelerator' );
+		return __( '<code>wp-content/advanced-cache.php</code> already exists and does not belong to this plugin, so installation was skipped to avoid breaking another caching system. Deactivate the other cache plugin or move that file away, then install again.', 'at8-site-accelerator' );
 	}
 
 	/**
@@ -202,7 +202,7 @@ final class AdvancedCache {
 	public function install() {
 		if ( $this->has_foreign_dropin() ) {
 			$this->logger->warning(
-				'advanced-cache.php 已被其它系统占用，跳过安装（不覆盖）',
+				'advanced-cache.php is already used by another system; installation skipped (nothing overwritten)',
 				array( 'path' => $this->dropin_path() )
 			);
 
@@ -212,7 +212,7 @@ final class AdvancedCache {
 		$template = $this->template_path();
 
 		if ( ! is_readable( $template ) ) {
-			$this->logger->error( 'advanced-cache 模板不可读', array( 'path' => $template ) );
+			$this->logger->error( 'advanced-cache template is not readable', array( 'path' => $template ) );
 
 			return false;
 		}
@@ -228,7 +228,7 @@ final class AdvancedCache {
 		$target = $this->dropin_path();
 
 		if ( ! wp_is_writable( dirname( $target ) ) ) {
-			$this->logger->error( 'wp-content 不可写，无法安装 advanced-cache.php' );
+			$this->logger->error( 'wp-content is not writable; cannot install advanced-cache.php' );
 
 			return false;
 		}
@@ -337,14 +337,14 @@ final class AdvancedCache {
 		if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
 			return array(
 				'ok'      => true,
-				'message' => __( 'WP_CACHE 已启用。', 'at8-site-accelerator' ),
+				'message' => __( 'WP_CACHE is enabled.', 'at8-site-accelerator' ),
 			);
 		}
 
 		if ( ! is_file( $path ) || ! wp_is_writable( $path ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'wp-config.php 不可写，请手动在文件中加入：define( \'WP_CACHE\', true );', 'at8-site-accelerator' ),
+				'message' => __( 'wp-config.php is not writable. Please add this line manually: define( \'WP_CACHE\', true );', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -353,7 +353,7 @@ final class AdvancedCache {
 		if ( '' === $original ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'wp-config.php 读取失败。', 'at8-site-accelerator' ),
+				'message' => __( 'Failed to read wp-config.php.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -363,7 +363,7 @@ final class AdvancedCache {
 			if ( preg_match( '/define\s*\(\s*[\'"]WP_CACHE[\'"]\s*,\s*true\s*\)\s*;/', $original ) ) {
 				return array(
 					'ok'      => true,
-					'message' => __( 'WP_CACHE 已启用。', 'at8-site-accelerator' ),
+					'message' => __( 'WP_CACHE is enabled.', 'at8-site-accelerator' ),
 				);
 			}
 
@@ -381,7 +381,7 @@ final class AdvancedCache {
 
 			return array(
 				'ok'      => false,
-				'message' => __( 'wp-config.php 中已有 WP_CACHE 定义且无法自动改写，请手动设为 true。', 'at8-site-accelerator' ),
+				'message' => __( 'wp-config.php already defines WP_CACHE and it cannot be rewritten automatically. Please set it to true manually.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -410,7 +410,7 @@ final class AdvancedCache {
 		if ( '' === $updated ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '未能在 wp-config.php 中定位插入点，请手动加入：define( \'WP_CACHE\', true );', 'at8-site-accelerator' ),
+				'message' => __( 'Could not find an insertion point in wp-config.php. Please add this manually: define( \'WP_CACHE\', true );', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -428,7 +428,7 @@ final class AdvancedCache {
 		if ( ! is_file( $path ) || ! wp_is_writable( $path ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'wp-config.php 不可写，请手动移除 WP_CACHE 定义。', 'at8-site-accelerator' ),
+				'message' => __( 'wp-config.php is not writable. Please remove the WP_CACHE definition manually.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -437,7 +437,7 @@ final class AdvancedCache {
 		if ( false === strpos( $original, self::WP_CACHE_MARKER ) ) {
 			return array(
 				'ok'      => true,
-				'message' => __( '未发现本插件写入的 WP_CACHE 定义，无需处理。', 'at8-site-accelerator' ),
+				'message' => __( 'No WP_CACHE definition written by this plugin was found; nothing to do.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -450,7 +450,7 @@ final class AdvancedCache {
 		if ( ! is_string( $updated ) || $updated === $original ) {
 			return array(
 				'ok'      => false,
-				'message' => __( '移除失败，请手动删除带 "Added by AT8 Site Accelerator" 标记的那一行。', 'at8-site-accelerator' ),
+				'message' => __( 'Removal failed. Please delete the line marked "Added by AT8 Site Accelerator" manually.', 'at8-site-accelerator' ),
 			);
 		}
 
@@ -504,7 +504,7 @@ final class AdvancedCache {
 	 */
 	private function write_wp_config( $path, $original, $updated ) {
 		if ( ! $this->write_file( $path, $updated ) ) {
-			$this->logger->error( 'wp-config.php 写入失败' );
+			$this->logger->error( 'wp-config.php write failed' );
 
 			// `file_put_contents()` 是"先截断再写"，失败时文件可能只剩半截。
 			// 因此即便写入失败，也要试着用内存里的原文把文件恢复回去。
@@ -512,33 +512,33 @@ final class AdvancedCache {
 
 			return array(
 				'ok'      => false,
-				'message' => __( '写入 wp-config.php 失败，已尝试恢复原始内容。', 'at8-site-accelerator' ),
+				'message' => __( 'Failed to write wp-config.php; restoring the original content was attempted.', 'at8-site-accelerator' ),
 			);
 		}
 
 		if ( ! $this->verify_wp_config( $path, $original ) ) {
-			$this->logger->error( 'wp-config.php 校验失败' );
+			$this->logger->error( 'wp-config.php verification failed' );
 
 			if ( ! $this->restore_wp_config( $path, $original ) ) {
-				$this->logger->error( 'wp-config.php 回滚失败' );
+				$this->logger->error( 'wp-config.php rollback failed' );
 
 				return array(
 					'ok'      => false,
-					'message' => __( 'wp-config.php 校验未通过且自动回滚失败，请手动检查该文件。', 'at8-site-accelerator' ),
+					'message' => __( 'wp-config.php failed verification and the automatic rollback failed. Please check the file manually.', 'at8-site-accelerator' ),
 				);
 			}
 
 			return array(
 				'ok'      => false,
-				'message' => __( 'wp-config.php 写入后校验未通过，已自动回滚。请手动添加 WP_CACHE 定义。', 'at8-site-accelerator' ),
+				'message' => __( 'Verification after writing wp-config.php failed and the change was rolled back automatically. Please add the WP_CACHE definition manually.', 'at8-site-accelerator' ),
 			);
 		}
 
-		$this->logger->info( 'wp-config.php 已更新' );
+		$this->logger->info( 'wp-config.php updated' );
 
 		return array(
 			'ok'      => true,
-			'message' => __( '已启用 WP_CACHE。', 'at8-site-accelerator' ),
+			'message' => __( 'WP_CACHE enabled.', 'at8-site-accelerator' ),
 		);
 	}
 

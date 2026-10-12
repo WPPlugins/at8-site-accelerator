@@ -106,7 +106,7 @@ final class DatabaseCleanup {
 
 		$result = $this->run();
 
-		$this->logger->info( '定时数据库清理完成', $result );
+		$this->logger->info( 'Scheduled database cleanup finished', $result );
 	}
 
 	/**
@@ -121,7 +121,7 @@ final class DatabaseCleanup {
 
 		// 文章修订版。
 		$items['db_revisions'] = array(
-			'label'   => __( '文章修订版', 'at8-site-accelerator' ),
+			'label'   => __( 'Post revisions', 'at8-site-accelerator' ),
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 后台预览用的实时计数，缓存它只会让用户看到过期数字。
 			'count'   => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" ),
 			'enabled' => $this->settings->is_on( 'db_revisions' ),
@@ -130,7 +130,7 @@ final class DatabaseCleanup {
 
 		// 自动草稿。
 		$items['db_auto_drafts'] = array(
-			'label'   => __( '自动草稿', 'at8-site-accelerator' ),
+			'label'   => __( 'Auto drafts', 'at8-site-accelerator' ),
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 后台预览用的实时计数，缓存它只会让用户看到过期数字。
 			'count'   => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'auto-draft'" ),
 			'enabled' => $this->settings->is_on( 'db_auto_drafts' ),
@@ -139,7 +139,7 @@ final class DatabaseCleanup {
 
 		// 回收站文章。
 		$items['db_trashed_posts'] = array(
-			'label'   => __( '回收站中的文章', 'at8-site-accelerator' ),
+			'label'   => __( 'Posts in the trash', 'at8-site-accelerator' ),
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 后台预览用的实时计数，缓存它只会让用户看到过期数字。
 			'count'   => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'trash'" ),
 			'enabled' => $this->settings->is_on( 'db_trashed_posts' ),
@@ -148,7 +148,7 @@ final class DatabaseCleanup {
 
 		// 垃圾评论。
 		$items['db_spam_comments'] = array(
-			'label'   => __( '垃圾评论', 'at8-site-accelerator' ),
+			'label'   => __( 'Spam comments', 'at8-site-accelerator' ),
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 后台预览用的实时计数，缓存它只会让用户看到过期数字。
 			'count'   => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'spam'" ),
 			'enabled' => $this->settings->is_on( 'db_spam_comments' ),
@@ -157,7 +157,7 @@ final class DatabaseCleanup {
 
 		// 回收站评论。
 		$items['db_trashed_comments'] = array(
-			'label'   => __( '回收站中的评论', 'at8-site-accelerator' ),
+			'label'   => __( 'Comments in the trash', 'at8-site-accelerator' ),
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 后台预览用的实时计数，缓存它只会让用户看到过期数字。
 			'count'   => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'trash'" ),
 			'enabled' => $this->settings->is_on( 'db_trashed_comments' ),
@@ -166,7 +166,7 @@ final class DatabaseCleanup {
 
 		// 过期 transient。
 		$items['db_transients'] = array(
-			'label'   => __( '过期 transient', 'at8-site-accelerator' ),
+			'label'   => __( 'Expired transients', 'at8-site-accelerator' ),
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 后台预览用的实时计数，缓存它只会让用户看到过期数字。
 			'count'   => (int) $wpdb->get_var(
 				$wpdb->prepare(
@@ -181,7 +181,7 @@ final class DatabaseCleanup {
 
 		// 表碎片。
 		$items['db_optimize'] = array(
-			'label'   => __( '优化数据表（消除碎片）', 'at8-site-accelerator' ),
+			'label'   => __( 'Optimize database tables (defragment)', 'at8-site-accelerator' ),
 			'count'   => count( $this->tables() ),
 			'enabled' => $this->settings->is_on( 'db_optimize' ),
 			'danger'  => false,
@@ -235,7 +235,7 @@ final class DatabaseCleanup {
 			$result['db_optimize'] = $this->optimize_tables();
 		}
 
-		$this->logger->info( '数据库清理完成', $result );
+		$this->logger->info( 'Database cleanup finished', $result );
 
 		/**
 		 * 数据库清理后触发。

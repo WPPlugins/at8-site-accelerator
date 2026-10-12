@@ -4,7 +4,7 @@ Tags: cache, page cache, redis, lazy load, webp
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.6.4
+Stable tag: 3.0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,10 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 
 == Changelog ==
 
+= 3.0.7.0 =
+* New: **the plugin is now written in English and ships Simplified and Traditional Chinese translations.** The interface follows your site language: set WordPress to English (or any language without a bundled translation) and you get English, set it to zh_CN / zh_TW (or zh_HK, which falls back to Traditional) and you get Chinese. Log messages written by the plugin stay in English on purpose, so they can be pasted into a support request as-is.
+* Dev: bundled `languages/at8-site-accelerator.pot` plus `zh_CN` and `zh_TW` .po/.mo files; `load_plugin_textdomain()` is now actually called (it was missing before, so no translation could ever load).
+
 = 3.0.6.4 =
 * Security fix: **responses that declare themselves non-shareable are no longer written to the shared page cache.** If a page sends a `Set-Cookie` header, declares `Vary: Cookie` (or `Vary: *`), or sends `Cache-Control: private` / `no-store` / `no-cache`, the plugin now skips caching it - so one visitor's personalized response can never be served to the next visitor. Ordinary anonymous public pages are cached exactly as before. Parsing handles multiple headers, multiple directives and case differences.
 * Hardening: **the drop-in ownership check no longer relies on the plugin name appearing in the file.** A third-party `advanced-cache.php` that merely mentions this plugin in a comment can no longer be overwritten on activation or deleted on uninstall; ownership now requires the machine-readable `Owner: at8-site-accelerator` marker (older versions of this plugin's own drop-in are still recognized via their name + version stamp combination). Files that cannot be proven ours are always left untouched.
@@ -191,6 +195,9 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 The full technical change list (including the reason behind every fix) is in `CHANGELOG.md` at the root of the repository.
 
 == Upgrade Notice ==
+
+= 3.0.7.0 =
+Now English by default, with bundled Simplified and Traditional Chinese translations that follow your site language. No settings change; existing options are kept.
 
 = 3.0.6.4 =
 Security hardening: pages that send cookies or declare `private` / `no-store` / `no-cache` / `Vary: Cookie` are no longer written to the shared page cache; the drop-in ownership check can no longer be fooled by third-party files mentioning this plugin's name. Upgrade at your convenience.

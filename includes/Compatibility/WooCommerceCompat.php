@@ -219,6 +219,6 @@ final class WooCommerceCompat {
 
 		// 商店页/分类页的失效范围直接决定"库存改了但前台还是售罄"这类投诉的
 		// 排查难度，记一条便于对账。
-		$this->logger->debug( 'WooCommerce 商店页失效', array( 'urls' => count( $urls ) ) );
+		$this->logger->debug( 'WooCommerce shop pages invalidated', array( 'urls' => count( $urls ) ) );
 	}
 }

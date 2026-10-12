@@ -144,13 +144,13 @@ final class Notices {
 			$blocked = $dropin->blocked_reason();
 
 			if ( '' !== $blocked ) {
-				$this->notice( 'warning', $blocked . ' ' . $this->link( __( '查看详情', 'at8-site-accelerator' ) ) );
+				$this->notice( 'warning', $blocked . ' ' . $this->link( __( 'View details', 'at8-site-accelerator' ) ) );
 			} elseif ( ! $dropin->is_wp_cache_enabled() ) {
 				$this->notice(
 					'warning',
 					sprintf(
 						/* translators: %s: settings page URL */
-						__( 'AT8 Site Accelerator：<code>wp-config.php</code> 中的 <code>WP_CACHE</code> 未启用，高级缓存 drop-in 不会生效。可到 %s 一键启用（原始内容先存内存，失败时尝试恢复，不创建磁盘备份）。', 'at8-site-accelerator' ),
+						__( 'AT8 Site Accelerator: <code>WP_CACHE</code> is not enabled in <code>wp-config.php</code>, so the advanced cache drop-in has no effect. You can enable it with one click from %s (the original content is kept in memory and restored on failure; no backup file is created on disk).', 'at8-site-accelerator' ),
 						$this->link()
 					)
 				);
@@ -159,7 +159,7 @@ final class Notices {
 					'warning',
 					sprintf(
 						/* translators: %s: settings page URL */
-						__( 'AT8 Site Accelerator：<code>advanced-cache.php</code> 尚未安装，缓存命中仍会先启动 WordPress。可到 %s 安装。', 'at8-site-accelerator' ),
+						__( 'AT8 Site Accelerator: <code>advanced-cache.php</code> is not installed yet, so cache hits still boot WordPress first. You can install it from %s.', 'at8-site-accelerator' ),
 						$this->link()
 					)
 				);
@@ -171,7 +171,7 @@ final class Notices {
 		$text     = $detector->notice_text();
 
 		if ( '' !== $text && $detector->has_high_risk_conflict() ) {
-			$this->notice( 'warning', esc_html( $text ) . ' ' . $this->link( __( '查看详情', 'at8-site-accelerator' ) ) );
+			$this->notice( 'warning', esc_html( $text ) . ' ' . $this->link( __( 'View details', 'at8-site-accelerator' ) ) );
 		}
 
 		/** @var BrowserCache $browser_cache */
@@ -182,8 +182,8 @@ final class Notices {
 				'warning',
 				sprintf(
 					/* translators: %s: settings page URL */
-					__( 'AT8 Site Accelerator：你同时开启了「移除静态资源 ?ver= 版本号」与「静态资源长缓存」。这会导致主题/插件更新后访客仍使用旧的 CSS/JS。建议关闭其中一项，详见 %s。', 'at8-site-accelerator' ),
-					$this->link( __( '兼容与诊断', 'at8-site-accelerator' ) )
+					__( 'AT8 Site Accelerator: you have both "Remove the ?ver= version from static assets" and "Long-lived static asset caching" enabled. Visitors may keep using old CSS/JS after a theme or plugin update. Consider turning one of them off — see %s.', 'at8-site-accelerator' ),
+					$this->link( __( 'Compatibility and diagnostics', 'at8-site-accelerator' ) )
 				)
 			);
 		}
@@ -218,7 +218,7 @@ final class Notices {
 	 */
 	private function link( $label = '' ) {
 		if ( '' === $label ) {
-			$label = __( '前往设置', 'at8-site-accelerator' );
+			$label = __( 'Go to settings', 'at8-site-accelerator' );
 		}
 
 		return sprintf(

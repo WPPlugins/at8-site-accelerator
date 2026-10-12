@@ -82,7 +82,7 @@ final class SettingsPage {
 		$settings_link = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ),
-			esc_html__( '设置', 'at8-site-accelerator' )
+			esc_html__( 'Settings', 'at8-site-accelerator' )
 		);
 
 		array_unshift( $links, $settings_link );
@@ -98,7 +98,7 @@ final class SettingsPage {
 	public function register_menu() {
 		add_menu_page(
 			__( 'AT8 Site Accelerator', 'at8-site-accelerator' ),
-			__( 'AT8 加速', 'at8-site-accelerator' ),
+			__( 'AT8 Accelerator', 'at8-site-accelerator' ),
 			'manage_options',
 			self::SLUG,
 			array( $this, 'render' ),
@@ -149,11 +149,12 @@ final class SettingsPage {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( Ajax::NONCE ),
 				'i18n'    => array(
-					'working'    => __( '处理中…', 'at8-site-accelerator' ),
-					'failed'     => __( '请求失败，请重试。', 'at8-site-accelerator' ),
-					'confirmDb'  => __( '数据库清理不可撤销。确认按当前勾选项执行？', 'at8-site-accelerator' ),
-					'confirmAll' => __( '确定清空整站缓存？', 'at8-site-accelerator' ),
-					'copied'     => __( '已复制到剪贴板。', 'at8-site-accelerator' ),
+					'working'    => __( 'Working…', 'at8-site-accelerator' ),
+					'failed'     => __( 'The request failed. Please try again.', 'at8-site-accelerator' ),
+					'confirmDb'  => __( 'Database cleanup cannot be undone. Run it with the current selection?', 'at8-site-accelerator' ),
+					'confirmAll' => __( 'Clear the whole site cache?', 'at8-site-accelerator' ),
+					'copied'     => __( 'Copied to the clipboard.', 'at8-site-accelerator' ),
+					'countUnit'  => __( ' items', 'at8-site-accelerator' ),
 				),
 			)
 		);
@@ -166,7 +167,7 @@ final class SettingsPage {
 	 */
 	public function handle_reset() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( '权限不足。', 'at8-site-accelerator' ) );
+			wp_die( esc_html__( 'Insufficient permissions.', 'at8-site-accelerator' ) );
 		}
 
 		check_admin_referer( 'at8sa_reset_settings' );
@@ -194,7 +195,7 @@ final class SettingsPage {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( '权限不足。', 'at8-site-accelerator' ) );
+			wp_die( esc_html__( 'Insufficient permissions.', 'at8-site-accelerator' ) );
 		}
 
 		$settings = $this->dep( 'settings' );
@@ -206,7 +207,7 @@ final class SettingsPage {
 			'settings'        => $settings->all(),
 			'boolean_keys'    => $settings->boolean_keys(),
 			'backend'         => $backend,
-			'backend_name'    => $backend ? $backend->name() : __( '未生效', 'at8-site-accelerator' ),
+			'backend_name'    => $backend ? $backend->name() : __( 'Not active', 'at8-site-accelerator' ),
 			'backend_stats'   => $backend ? $backend->stats() : array(
 				'count' => 0,
 				'bytes' => 0,
@@ -236,14 +237,14 @@ final class SettingsPage {
 	 */
 	private function tabs() {
 		return array(
-			'overview' => __( '概览', 'at8-site-accelerator' ),
-			'cache'    => __( '页面缓存', 'at8-site-accelerator' ),
-			'purge'    => __( '失效与预加载', 'at8-site-accelerator' ),
-			'optimize' => __( '优化', 'at8-site-accelerator' ),
-			'database' => __( '数据库', 'at8-site-accelerator' ),
-			'compat'   => __( '兼容与诊断', 'at8-site-accelerator' ),
-			'tools'    => __( '工具', 'at8-site-accelerator' ),
-			'pro'      => __( '高级版', 'at8-site-accelerator' ),
+			'overview' => __( 'Overview', 'at8-site-accelerator' ),
+			'cache'    => __( 'Page cache', 'at8-site-accelerator' ),
+			'purge'    => __( 'Invalidation and preloading', 'at8-site-accelerator' ),
+			'optimize' => __( 'Optimization', 'at8-site-accelerator' ),
+			'database' => __( 'Database', 'at8-site-accelerator' ),
+			'compat'   => __( 'Compatibility and diagnostics', 'at8-site-accelerator' ),
+			'tools'    => __( 'Tools', 'at8-site-accelerator' ),
+			'pro'      => __( 'Pro', 'at8-site-accelerator' ),
 		);
 	}
 
@@ -258,7 +259,7 @@ final class SettingsPage {
 		$path = AT8SA_PATH . 'templates/' . $file;
 
 		if ( ! is_readable( $path ) ) {
-			echo '<div class="notice notice-error"><p>' . esc_html__( '模板文件缺失。', 'at8-site-accelerator' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'The template file is missing.', 'at8-site-accelerator' ) . '</p></div>';
 
 			return;
 		}

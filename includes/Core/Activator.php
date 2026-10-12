@@ -99,7 +99,7 @@ final class Activator {
 			$result['wp_cache_note'] = $wp_cache['message'];
 		} else {
 			$result['wp_cache']      = false;
-			$result['wp_cache_note'] = __( '未启用「高级缓存」，跳过写入 wp-config.php。需要时可在设置页「工具」中一键启用。', 'at8-site-accelerator' );
+			$result['wp_cache_note'] = __( 'The advanced cache is disabled, so wp-config.php was not modified. You can enable it with one click under Tools if you need it.', 'at8-site-accelerator' );
 		}
 
 		// 清理 2.x 遗留缓存，避免新旧两套目录并存。
@@ -119,7 +119,7 @@ final class Activator {
 		$container->get( BackendFactory::class )->reset_probe();
 
 		$logger = $container->get( Logger::class );
-		$logger->info( '插件已激活', array( 'version' => AT8SA_VERSION ) );
+		$logger->info( 'Plugin activated', array( 'version' => AT8SA_VERSION ) );
 
 		/**
 		 * 激活完成后触发。

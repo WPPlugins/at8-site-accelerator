@@ -253,7 +253,7 @@ final class Webp {
 		// 这里不需要再判键是否存在——判据统一由 can_convert_format() 内部负责。
 		if ( ! $this->can_convert_format( $extension ) ) {
 			$this->logger->debug(
-				'WebP 转换跳过：当前 GD 构建缺少该格式所需函数',
+				'WebP conversion skipped: this GD build lacks the functions required for that format',
 				array(
 					'file'  => $path,
 					'needs' => implode( '+', self::required_functions( $extension ) ),
@@ -272,7 +272,7 @@ final class Webp {
 		$image = $this->load( $path, $extension );
 
 		if ( ! $image ) {
-			$this->logger->debug( 'WebP 转换失败：原图无法解码', array( 'file' => $path ) );
+			$this->logger->debug( 'WebP conversion failed: the source image cannot be decoded', array( 'file' => $path ) );
 
 			return false;
 		}
@@ -282,7 +282,7 @@ final class Webp {
 		imagedestroy( $image );
 
 		if ( ! $ok ) {
-			$this->logger->debug( 'WebP 编码失败', array( 'file' => $path ) );
+			$this->logger->debug( 'WebP encoding failed', array( 'file' => $path ) );
 
 			return false;
 		}
@@ -291,7 +291,7 @@ final class Webp {
 		if ( filesize( $target ) >= filesize( $path ) ) {
 			wp_delete_file( $target );
 
-			$this->logger->debug( 'WebP 体积未变小，已放弃副本', array( 'file' => $path ) );
+			$this->logger->debug( 'WebP copy discarded: it was not smaller than the original', array( 'file' => $path ) );
 
 			return false;
 		}
