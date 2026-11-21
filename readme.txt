@@ -4,7 +4,7 @@ Tags: cache, page cache, redis, lazy load, webp
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.7.1
+Stable tag: 3.0.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,9 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 
 == Changelog ==
 
+= 3.0.7.2 =
+* Fix: the link preloader emitted duplicate preconnect / dns-prefetch hints - same-origin URLs got preconnect hints (useless and warned about by audits), and cross-origin hosts already hinted could be re-hinted on every later preload pass, pushing the "preconnect count" PageSpeed warning above its 4-host budget. Same-origin URLs are now skipped and every origin is only hinted once.
+
 = 3.0.7.1 =
 * Fix: on zh_CN / zh_TW sites the plugin name column in the plugins list could show up blank - bundled translations carried entries whose translation was an empty string, and WordPress returns an empty string (not the original) for those. The 12 affected brand / technical terms now carry identity translations and the compiler no longer writes empty entries.
 
@@ -198,6 +201,9 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 The full technical change list (including the reason behind every fix) is in `CHANGELOG.md` at the root of the repository.
 
 == Upgrade Notice ==
+
+= 3.0.7.2 =
+Fixes duplicate preconnect hints from the link preloader, which triggered the PageSpeed "preconnect count" warning. Upgrade at your convenience.
 
 = 3.0.7.1 =
 Fixes a blank plugin name on Chinese-language sites. Upgrade to restore the plugin title in the plugins list.

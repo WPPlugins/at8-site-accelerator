@@ -6,6 +6,30 @@
 
 ---
 
+## 3.0.7.2 — 修复：链接预加载器产生重复的 preconnect / dns-prefetch 提示
+
+**根因**：`assets/js/preloader.js` 对每条扫描到的 URL 都可能生成
+`preconnect` / `dns-prefetch` 提示，存在两类缺陷：
+
+1. **同源 URL 也发 preconnect**——同源请求本就复用已有连接，preconnect
+   纯属冗余，且会被 PageSpeed「preconnect 数量」类审计点名；
+2. **无 origin 去重**——同一跨源 host 在后续每轮 preload pass 中都会被
+   再次追加提示，`<head>` 里同一个 origin 可能出现多条重复
+   `<link rel="preconnect">`，超出审计的 4 个 host 预算。
+
+**修复**：
+
+- `preconnect` / `dns-prefetch` 分支先判断 `parsed.origin !== location.origin`：
+  同源直接跳过；
+- 以 `hintedOrigins`（`Object.create(null)`）按 origin 去重，每个 origin
+  整个页面生命周期内只提示一次。
+
+**实测**（quacn.loong.press，2026-11-21）：修复前 DOM 内 preconnect 10+ 条、
+PageSpeed 报警；修复后全站仅剩 1 条（跨源必需），警告消失，Lighthouse
+Performance / Accessibility / Best Practices / SEO 均为 100。
+
+---
+
 ## 3.0.7.1 — 修复：中文站点插件列表名称显示为空白
 
 **根因**：`zh_CN` / `zh_TW` 语言包把「AT8 Site Accelerator」等 12 条品牌 /

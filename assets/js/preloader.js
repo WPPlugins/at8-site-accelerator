@@ -33,6 +33,7 @@
 	var domainCount = Object.create(null);
 	var totalPreloads = 0;
 	var timers = Object.create(null);
+	var hintedOrigins = Object.create(null);
 
 	function log(message, type) {
 		if (config.debug && window.console) {
@@ -152,6 +153,7 @@
 		try {
 			var parsed = new URL(url, window.location.href);
 			var strategies = speed.preloadStrategy || ['prefetch'];
+			var crossOrigin = parsed.origin !== window.location.origin;
 
 			preloaded[url] = Date.now();
 			domainCount[parsed.hostname] = (domainCount[parsed.hostname] || 0) + 1;
@@ -167,12 +169,11 @@
 						break;
 
 					case 'preconnect':
-						link.rel = 'preconnect';
-						link.href = parsed.origin;
-						break;
-
 					case 'dns-prefetch':
-						link.rel = 'dns-prefetch';
+						if (!crossOrigin || hintedOrigins[parsed.origin]) {
+							continue;
+						}
+						link.rel = strategies[i];
 						link.href = parsed.origin;
 						break;
 
@@ -187,6 +188,8 @@
 
 				document.head.appendChild(link);
 			}
+
+			hintedOrigins[parsed.origin] = true;
 
 			log('Prefetched ' + url);
 		} catch (e) {
