@@ -86,14 +86,11 @@ final class Purger {
 	 *
 	 * 顺序很关键：**先 flush 当前盐，再递增缓存版本盐**。
 	 *
-	 * 为什么不能反过来（曾经就是反的，真机实测到后果）：
-	 * 后端实例的盐是构造参数，`bump_cache_version()` 之后 `make()` 拿到的是**新盐**
-	 * 的实例，于是 `flush()` 去删新盐命名空间——那里本来就是空的，什么也没删到。
-	 * 结果是旧盐的索引集合 `at8sa:<盐>|__index` 被永久孤立：它是 `SADD` 建的、
-	 * **没有 TTL**，会一直堆在 Redis 里，每个版本留一份"该版本全部缓存键"的清单。
-	 * 测试机上连续调试留下的 v10~v36 共 21 个孤儿索引集合就是这么来的。
-	 * 顺带还有个副作用：`stats()` 在新盐上统计，`purge_all()` 永远返回 0，
-	 * 日志里的"失效条目数"完全失真。
+	 * 为什么不能反过来：后端实例的盐是构造参数，`bump_cache_version()` 之后
+	 * `make()` 拿到的是**新盐**的实例，于是 `flush()` 去删新盐命名空间——那里
+	 * 本来就是空的，什么也没删到。旧盐的索引集合 `at8sa:<盐>|__index` 会被
+	 * 永久孤立（它是 `SADD` 建的、没有 TTL），`stats()` 也会在新盐上统计，
+	 * 导致返回的条目数失真。
 	 *
 	 * 反过来则两全：先 flush 把当前盐的索引集合与条目真正删掉（Redis 后端还会
 	 * SCAN 兜底），再递增版本盐——即便 flush 因权限/连接问题半途失败，
@@ -123,6 +120,22 @@ final class Purger {
 
 		// 缓存版本盐变了，drop-in 的运行时配置必须同步重写，否则它仍按旧盐读键。
 		$this->write_runtime_config();
+
+		// 配置文件是 `rename` 覆盖写的：路径不变，只换 inode。开了 opcache 且
+		// `validate_timestamps=0` 的站点会继续执行**旧的编译结果**，drop-in 于是
+		// 一直拿着旧盐——键已被 flush 删掉，表现为"清了缓存却还在读旧页"。
+		// 这里显式让 opcache 忘掉这几个文件，不依赖主机配置。
+		$this->invalidate_opcache();
+
+		// `at8sa_cache_version` 走 `update_option()`，核心会清 alloptions 缓存；
+		// 但站点若装了持久对象缓存（Redis Object Cache 等），部分实现只清
+		// `options` 组、不清 `alloptions`，`cache_version()` 仍返回旧值，
+		// 下次 purge 又去删旧盐。这里主动再清一次，成本极低。
+		if ( function_exists( 'wp_cache_delete' ) ) {
+			wp_cache_delete( 'alloptions', 'options' );
+			wp_cache_delete( 'at8sa_cache_version', 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
+		}
 
 		$this->logger->info( 'Whole site cache invalidated', array( 'entries' => $count ) );
 
@@ -531,5 +544,32 @@ final class Purger {
 	private function write_runtime_config() {
 		$builder = new Config( $this->settings, $this->factory );
 		$builder->write( $builder->runtime() );
+	}
+
+	/**
+	 * 让 opcache 丢掉运行时配置文件与 drop-in 的编译缓存。
+	 *
+	 * 只有 `opcache_invalidate()` 存在时才做；`force = true` 是为了绕过
+	 * `validate_timestamps` 的再验证间隔，否则改完配置后最多要等
+	 * `opcache.revalidate_freq` 秒才生效。
+	 *
+	 * @return void
+	 */
+	private function invalidate_opcache() {
+		if ( ! function_exists( 'opcache_invalidate' ) ) {
+			return;
+		}
+
+		$files = array( WP_CONTENT_DIR . '/advanced-cache.php' );
+
+		$configs = glob( AT8SA_CACHE_ROOT . '/config/*.php' );
+
+		if ( is_array( $configs ) ) {
+			$files = array_merge( $files, $configs );
+		}
+
+		foreach ( $files as $file ) {
+			opcache_invalidate( $file, true );
+		}
 	}
 }

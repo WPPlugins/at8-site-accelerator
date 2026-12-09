@@ -231,18 +231,24 @@ final class DiskBackend implements BackendInterface {
 			);
 		}
 
-		$iterator = new \RecursiveIteratorIterator(
-			new \RecursiveDirectoryIterator( $this->root, \FilesystemIterator::SKIP_DOTS ),
-			\RecursiveIteratorIterator::LEAVES_ONLY
-		);
+		try {
+			$iterator = new \RecursiveIteratorIterator(
+				new \RecursiveDirectoryIterator( $this->root, \FilesystemIterator::SKIP_DOTS ),
+				\RecursiveIteratorIterator::LEAVES_ONLY
+			);
 
-		foreach ( $iterator as $file ) {
-			if ( ! $file->isFile() || 'html' !== strtolower( $file->getExtension() ) ) {
-				continue;
+			foreach ( $iterator as $file ) {
+				if ( ! $file->isFile() || 'html' !== strtolower( $file->getExtension() ) ) {
+					continue;
+				}
+
+				++$count;
+				$bytes += (int) $file->getSize();
 			}
-
-			++$count;
-			$bytes += (int) $file->getSize();
+		} catch ( \Exception $e ) {
+			// 目录权限不足 / 扫描途中被并发删除时，迭代器会抛异常。
+			// 统计是"给人看的数字"，不该让整站失效流程跟着致命错误。
+			unset( $e );
 		}
 
 		return array(

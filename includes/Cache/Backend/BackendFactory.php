@@ -187,10 +187,7 @@ final class BackendFactory {
 	 * **已记忆化的后端实例丢掉**（`$this->resolved = null`）。否则同一请求内
 	 * 后续的读写仍落在旧盐命名空间：
 	 * - 写进去的条目 drop-in 永远读不到（它按新盐读）→ 表现为"缓存了却永远不命中"；
-	 * - `backend_status()['cached_pages']` 会统计旧盐键 → 恒为 0，诊断信息失真。
-	 *
-	 * 这个缺陷在真机（Redis 后端）实测到：purge_all() 后同请求统计条目数返回 0，
-	 * 而 redis-cli 里实际有 71 个新盐键。
+	 * - `backend_status()['cached_pages']` 会统计旧盐键 → 数字与实际不符。
 	 *
 	 * @return int
 	 */

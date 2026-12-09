@@ -6,6 +6,39 @@
 
 ---
 
+## 3.0.7.3 — 修复：清缓存后访客仍看到旧页面（OPcache 缓存了旧盐）
+
+**现象**：后台点「清空缓存」提示成功，但前台刷新仍是旧内容；同一站点换个浏览器/无痕窗口也一样。
+
+**根因**：整页缓存用「站点盐 + 缓存版本」做命名空间。drop-in 每个请求都读
+`cache/at8-site-accelerator/config/<host>.php` 里的 `salt`；清缓存会
+`bump_cache_version()` 并重写该文件，盐从 `vN` 变成 `vN+1`，旧键随即不可达。
+
+问题在于该文件是 **`rename` 覆盖写**：路径不变，只换 inode。服务器若配置了
+`opcache.validate_timestamps=0`（或很长的 `revalidate_freq`），PHP 会继续执行
+**旧的编译结果**——drop-in 读到的还是旧盐。此时 Redis/磁盘里的旧键已经被
+`flush()` 删掉，理论上应命中 MISS 并渲染新页面；但旧盐的**索引集合与键**在
+SCAN 兜底不彻底、或对象缓存里还留着旧 `at8sa_cache_version` 的情况下会被重新
+写回，于是旧页面继续命中。
+
+**修复**：
+
+1. `Purger::purge_all()` 在重写运行时配置后显式调用 `opcache_invalidate(..., true)`，
+   同时失效 `advanced-cache.php` 与 `config/*.php`，不再依赖主机的 opcache 配置；
+2. 主动清 `alloptions` / `at8sa_cache_version` / `notoptions` 三个对象缓存键，
+   避免持久对象缓存（Redis Object Cache 等）把旧版本号喂回来，导致下次清缓存
+   又去打旧盐；
+3. 顺手修掉 `DiskBackend::stats()` 在目录不可读时抛 `UnexpectedValueException`
+   的问题——统计失败只该返回 0，不该让整站失效流程致命错误；
+4. 清掉 `Purger.php` 里那句「`purge_all()` 永远返回 0」的过时注释。该缺陷早在
+   「先 flush 再换盐」的顺序调整时就已修复，注释却一直留着，误导性极强。
+
+**验证**：`tests/unit/smoke.php` 359 项全通过；用最小 RESP 服务端复现
+「drop-in 读旧盐 → purge_all → drop-in 再读」，确认盐 `v1 → v2`、旧键读不到、
+Redis 里无残留键。
+
+---
+
 ## 3.0.7.2 — 修复：链接预加载器产生重复的 preconnect / dns-prefetch 提示
 
 **根因**：`assets/js/preloader.js` 对每条扫描到的 URL 都可能生成

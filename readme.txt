@@ -4,7 +4,7 @@ Tags: cache, page cache, redis, lazy load, webp
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.7.2
+Stable tag: 3.0.7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,11 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 
 == Changelog ==
 
+= 3.0.7.3 =
+* Fix: **"Clear cache" could report success while visitors kept getting the previous page on hosts with OPcache timestamp validation disabled.** The page cache keeps a version salt in a small runtime config file that the early drop-in reads on every request; clearing the cache rewrites that file and bumps the salt. On servers running `opcache.validate_timestamps=0` (or a long revalidation interval) PHP kept executing the previous compiled copy, so the drop-in stayed on the old salt. The clear routine now explicitly invalidates the runtime config and the drop-in in OPcache, and also refreshes the `alloptions` / `at8sa_cache_version` object-cache entries so a persistent object cache cannot serve a stale version number.
+* Fix: cache statistics no longer fail with a fatal error when the cache directory cannot be fully read (permission changes, files removed while scanning). The clear routine reports 0 entries in that case instead of taking the request down.
+* Dev: removed a stale code comment that still described the entry count as always being zero - the count has been accurate since the flush-then-bump ordering was introduced.
+
 = 3.0.7.2 =
 * Fix: the link preloader emitted duplicate preconnect / dns-prefetch hints - same-origin URLs got preconnect hints (useless and warned about by audits), and cross-origin hosts already hinted could be re-hinted on every later preload pass, pushing the "preconnect count" PageSpeed warning above its 4-host budget. Same-origin URLs are now skipped and every origin is only hinted once.
 
@@ -201,6 +206,9 @@ Yes. Each site gets its own cache directory and its own Redis key prefix.
 The full technical change list (including the reason behind every fix) is in `CHANGELOG.md` at the root of the repository.
 
 == Upgrade Notice ==
+
+= 3.0.7.3 =
+Makes "Clear cache" reliable on servers with OPcache timestamp validation disabled, where the cache salt could stay stale and visitors kept seeing the previous page. Recommended for all sites.
 
 = 3.0.7.2 =
 Fixes duplicate preconnect hints from the link preloader, which triggered the PageSpeed "preconnect count" warning. Upgrade at your convenience.
